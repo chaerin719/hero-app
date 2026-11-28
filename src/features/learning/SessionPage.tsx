@@ -1,0 +1,37 @@
+// 학습 세션 화면: 세션 유형에 따라 영상(03-3·03-4) 또는 명대사 상세(03-6)를 그린다.
+// 기준: 명세 09.4(/learn/session/:sessionId = 영상·명대사 상세), 06.2.
+// 완료는 completeSession 한 곳에서 처리하고 03-10으로 보낸다. 보상 표시값은 이동 상태로 넘긴다.
+
+import { Navigate, useNavigate, useParams } from 'react-router'
+import { findSession } from '@/domain/session'
+import { PATHS, resultPath } from '@/lib/paths'
+import { useHeroStore } from '@/lib/store'
+import { ScriptDetail } from './ScriptDetail'
+import { VideoSession } from './VideoSession'
+
+export type ResultState = {
+  rewardAmount: number
+}
+
+export function SessionPage() {
+  const navigate = useNavigate()
+  const { sessionId = '' } = useParams()
+  const session = useHeroStore((store) => findSession(store, sessionId))
+  const completeSession = useHeroStore((store) => store.completeSession)
+
+  if (session === undefined) {
+    return <Navigate to={PATHS.learn} replace />
+  }
+
+  function complete() {
+    const result = completeSession(sessionId)
+    const rewardAmount = result.kind === 'completed' ? result.grant.amount : 0
+    const state: ResultState = { rewardAmount }
+    navigate(resultPath(sessionId), { replace: true, state })
+  }
+
+  if (session.contentType === 'SCRIPT') {
+    return <ScriptDetail dialogueId={session.contentId} onComplete={complete} />
+  }
+  return <VideoSession contentType={session.contentType} contentId={session.contentId} onExit={complete} />
+}

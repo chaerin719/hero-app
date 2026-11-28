@@ -1,0 +1,90 @@
+/* 디자인 토큰: Figma FINAL(node 9:1657) 색상·간격·모서리·글꼴 변수를 Tailwind 테마로 옮김.
+   기준: 명세 04장 디자인 시스템(Noto Sans KR/JP, Figma 색상 변수). 글꼴은 로컬 포함(@fontsource, main.tsx에서 import —
+   Tailwind @import로 넣으면 글꼴 파일 상대 경로가 깨진다). */
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans KR', 'Noto Sans JP', system-ui, sans-serif;
+  --font-jp: 'Noto Sans JP', 'Noto Sans KR', sans-serif;
+
+  --color-text-primary: #0a0b1a;
+  --color-text-secondary: #2b3063;
+  --color-text-tertiary: #5b6395;
+  --color-text-disabled: #a9b0d6;
+  --color-text-brand: #1668d9;
+  --color-text-accent: #6d3fd1;
+  --color-text-warning: #b7791f;
+  --color-text-error: #d6284a;
+  --color-text-on-brand: #ffffff;
+
+  --color-bg-base: #f5f7ff;
+  --color-bg-surface: #ffffff;
+  --color-bg-surface-raised: #eaeeff;
+  --color-bg-overlay: #d6dcf5;
+  --color-bg-brand: #1668d9;
+  --color-bg-brand-subtle: #a5e3ff;
+  --color-bg-accent: #8b5cf6;
+  --color-bg-accent-subtle: #d1a8ff;
+  --color-bg-knob: #ffffff;
+
+  --color-border-default: #d6dcf5;
+  --color-border-strong: #b9c1e6;
+  --color-border-brand: #1e8bff;
+  --color-border-accent: #8b5cf6;
+
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 20px;
+  --spacing-xl: 24px;
+
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+
+  --shadow-card: 0 8px 24px 0 #00000059;
+  --shadow-glow: 0 0 24px 0 #3db8ff73;
+
+  /* 글꼴 단계: Figma Text Style 이름(Display, Title/L·M·S, Body/L·M, Label/L·M, Caption, JP/*) */
+  --text-display: 32px;
+  --text-display--line-height: 40px;
+  --text-title-l: 24px;
+  --text-title-l--line-height: 32px;
+  --text-title-m: 20px;
+  --text-title-m--line-height: 28px;
+  --text-title-s: 18px;
+  --text-title-s--line-height: 26px;
+  --text-body-l: 16px;
+  --text-body-l--line-height: 24px;
+  --text-body-m: 14px;
+  --text-body-m--line-height: 22px;
+  --text-label-l: 16px;
+  --text-label-l--line-height: 24px;
+  --text-label-m: 14px;
+  --text-label-m--line-height: 20px;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  --text-jp-quote: 24px;
+  --text-jp-quote--line-height: 36px;
+  --text-jp-line: 18px;
+  --text-jp-line--line-height: 28px;
+  --text-jp-body: 16px;
+  --text-jp-body--line-height: 24px;
+  --text-jp-reading: 14px;
+  --text-jp-reading--line-height: 20px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: #1b1d2e;
+}

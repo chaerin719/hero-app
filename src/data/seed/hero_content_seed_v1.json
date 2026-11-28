@@ -1,0 +1,881 @@
+{
+  "schemaVersion": "1.0-draft",
+  "source": "붙여넣은 텍스트(1)(2).txt",
+  "note": "팀원 조사 원문 보존. 검수/권리 확인 전 활성 금지. 채팅 대사 순서는 원본 그대로이며 분기형 노드는 미확보.",
+  "meetingDecisions": {
+    "presentationAiApi": false,
+    "videoPlayback": "link with subtitles",
+    "reconnectAfterDesignRevision": true,
+    "reviewSource": "saved expressions from learning tab, no separate preseed"
+  },
+  "anime": [
+    {
+      "id": "jujutsu_kaisen",
+      "titleKo": "주술회전",
+      "titleJa": null,
+      "coverAsset": null,
+      "description": null,
+      "characterIds": [
+        "itadori_yuji",
+        "fushiguro_megumi",
+        "nanami_kento",
+        "gojo_satoru",
+        "kugisaki_nobara"
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "jjk_quote_01",
+      "animeId": "jujutsu_kaisen",
+      "episodeId": null,
+      "speakerCharacterId": null,
+      "speakerLabelSource": "이타도리 유지/할아버지",
+      "japanese": "オマエは強いから人を助けろ。",
+      "reading": "おまえは つよいから ひとを たすけろ。",
+      "pronunciationKo": "오마에와 츠요이카라 히토오 타스케로.",
+      "korean": "너는 강하니까 사람을 도와라.",
+      "standardExpression": null,
+      "wordIds": [],
+      "cueStartSec": null,
+      "cueEndSec": null,
+      "reviewStatus": "pending",
+      "rightsStatus": "unverified",
+      "active": false
+    },
+    {
+      "id": "jjk_quote_02",
+      "animeId": "jujutsu_kaisen",
+      "episodeId": null,
+      "speakerCharacterId": "fushiguro_megumi",
+      "speakerLabelSource": "후시구로 메구미",
+      "japanese": "少しでも多くの善人が平等を享受できるように、俺は不平等に人を助ける。",
+      "reading": "すこしでも おおくの ぜんにんが びょうどうを きょうじゅ できるように、おれは ふびょうどうに ひとを たすける。",
+      "pronunciationKo": "스코시데모 오오쿠노 젠닌가 뵤도오오 쿄오쥬 데키루요오니, 오레와 후뵤도오니 히토오 타스케루.",
+      "korean": "조금이라도 더 많은 선한 사람이 평등을 누릴 수 있도록, 나는 불평등하게 사람을 돕는다.",
+      "standardExpression": null,
+      "wordIds": [],
+      "cueStartSec": null,
+      "cueEndSec": null,
+      "reviewStatus": "pending",
+      "rightsStatus": "unverified",
+      "active": false
+    },
+    {
+      "id": "jjk_quote_03",
+      "animeId": "jujutsu_kaisen",
+      "episodeId": null,
+      "speakerCharacterId": "nanami_kento",
+      "speakerLabelSource": "나나미 켄토",
+      "japanese": "残念ですが、ここからは時間外労働です。",
+      "reading": "ざんねんですが、ここからは じかんがいろうどうです。",
+      "pronunciationKo": "잔넨데스가, 코코카라와 지칸가이로오도오데스.",
+      "korean": "안타깝지만, 여기서부터는 시간외 근무입니다.",
+      "standardExpression": null,
+      "wordIds": [],
+      "cueStartSec": null,
+      "cueEndSec": null,
+      "reviewStatus": "pending",
+      "rightsStatus": "unverified",
+      "active": false
+    },
+    {
+      "id": "jjk_quote_04",
+      "animeId": "jujutsu_kaisen",
+      "episodeId": null,
+      "speakerCharacterId": "gojo_satoru",
+      "speakerLabelSource": "고죠 사토루",
+      "japanese": "周りに味方が何人いようと 死ぬときは独りだよ。",
+      "reading": "まわりに　みかたが　なんにんいようと　しぬときは　ひとりだよ。",
+      "pronunciationKo": "마와리니 미카타가 난닌 이요또 시누또끼와 히또리다요.",
+      "korean": "주위에 같은 편이 아무리 있더라도 죽을 때는 혼자야.",
+      "standardExpression": null,
+      "wordIds": [],
+      "cueStartSec": null,
+      "cueEndSec": null,
+      "reviewStatus": "pending",
+      "rightsStatus": "unverified",
+      "active": false
+    },
+    {
+      "id": "jjk_quote_05",
+      "animeId": "jujutsu_kaisen",
+      "episodeId": null,
+      "speakerCharacterId": "kugisaki_nobara",
+      "speakerLabelSource": "쿠기사키 노바라",
+      "japanese": "懸けられるわ 私が私であるためだもの。",
+      "reading": "かけられるわ　わたしが　わたしであるためだもの。",
+      "pronunciationKo": "카케라레루와 와따시가 와따시데아루 타메다모노.",
+      "korean": "목숨 걸 수 있어! 내가 내 자신으로 있을 수 있기 위해서인걸!",
+      "standardExpression": null,
+      "wordIds": [],
+      "cueStartSec": null,
+      "cueEndSec": null,
+      "reviewStatus": "pending",
+      "rightsStatus": "unverified",
+      "active": false
+    }
+  ],
+  "words": [],
+  "episodes": [
+    {
+      "id": "jjk_s01e01",
+      "animeId": "jujutsu_kaisen",
+      "season": null,
+      "number": 1,
+      "title": null,
+      "durationSec": null,
+      "videoSourceId": null,
+      "coverAsset": null,
+      "active": false,
+      "sourceNote": "회의 메모: 구글 드라이브에 1화 업로드했다고 기록. 실제 파일/링크 미첨부."
+    }
+  ],
+  "mediaSources": [],
+  "clips": [],
+  "chatScenarios": [
+    {
+      "id": "first_meeting",
+      "titleKo": "첫 만남",
+      "characterId": "gojo_satoru",
+      "mode": "scripted_source",
+      "reviewStatus": "pending",
+      "steps": [
+        {
+          "id": "first_meeting_scene_01",
+          "title": "01. 첫인사",
+          "messageIds": [
+            "first_meeting_msg_01",
+            "first_meeting_msg_02"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_02",
+          "title": "02. 일본어 실력은?",
+          "messageIds": [
+            "first_meeting_msg_03",
+            "first_meeting_msg_04"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_03",
+          "title": "03. 자신만만한 선생님",
+          "messageIds": [
+            "first_meeting_msg_05",
+            "first_meeting_msg_06"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_04",
+          "title": "04. 최강의 선생님",
+          "messageIds": [
+            "first_meeting_msg_07",
+            "first_meeting_msg_08"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_05",
+          "title": "05. 이름을 알려줘",
+          "messageIds": [
+            "first_meeting_msg_09",
+            "first_meeting_msg_10"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_06",
+          "title": "06. 고죠 사토루",
+          "messageIds": [
+            "first_meeting_msg_11",
+            "first_meeting_msg_12"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_07",
+          "title": "07. 좋아하는 것",
+          "messageIds": [
+            "first_meeting_msg_13",
+            "first_meeting_msg_14"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_08",
+          "title": "08. 단것을 좋아하는 고죠",
+          "messageIds": [
+            "first_meeting_msg_15",
+            "first_meeting_msg_16"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_09",
+          "title": "09. 다음 약속",
+          "messageIds": [
+            "first_meeting_msg_17",
+            "first_meeting_msg_18"
+          ]
+        },
+        {
+          "id": "first_meeting_scene_10",
+          "title": "10. 마지막까지 장난스럽게",
+          "messageIds": [
+            "first_meeting_msg_19",
+            "first_meeting_msg_20",
+            "first_meeting_msg_21",
+            "first_meeting_msg_22"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "first_meeting_msg_01",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "はじめまして！よろしくね。",
+          "reading": "はじめまして！よろしくね。",
+          "korean": "처음 뵙겠습니다! 잘 부탁해."
+        },
+        {
+          "id": "first_meeting_msg_02",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "もちろん。最初からそのつもりでしょ？",
+          "reading": "もちろん。さいしょからそのつもりでしょ？",
+          "korean": "물론이지. 처음부터 그럴 생각이었잖아?"
+        },
+        {
+          "id": "first_meeting_msg_03",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "ところで、日本語はどのくらい話せる？",
+          "reading": "ところで、にほんごはどのくらいはなせる？",
+          "korean": "그런데, 일본어는 어느 정도 할 수 있어?"
+        },
+        {
+          "id": "first_meeting_msg_04",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "まだ少しだけ。勉強を始めたばかりなの。",
+          "reading": "まだすこしだけ。べんきょうをはじめたばかりなの。",
+          "korean": "아직 조금밖에 못 해. 공부를 시작한 지 얼마 안 됐어."
+        },
+        {
+          "id": "first_meeting_msg_05",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "へえ、そうなんだ。じゃあ、僕が教えてあげようか？",
+          "reading": "へえ、そうなんだ。じゃあ、ぼくがおしえてあげようか？",
+          "korean": "헤에, 그렇구나. 그럼 내가 가르쳐 줄까?"
+        },
+        {
+          "id": "first_meeting_msg_06",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "本当に？ちゃんと教えてくれる？",
+          "reading": "ほんとうに？ちゃんとおしえてくれる？",
+          "korean": "정말? 제대로 가르쳐 줄 거야?"
+        },
+        {
+          "id": "first_meeting_msg_07",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "もちろん！僕に任せておけば大丈夫。最強の先生だからね。",
+          "reading": "もちろん！ぼくにまかせておけばだいじょうぶ。さいきょうのせんせいだからね。",
+          "korean": "물론이지! 나한테 맡겨 두면 괜찮아. 최강의 선생님이니까."
+        },
+        {
+          "id": "first_meeting_msg_08",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "自分で最強って言うんだね（笑）。",
+          "reading": "じぶんでさいきょうっていうんだね（笑）。",
+          "korean": "스스로 최강이라고 말하는구나 ㅋㅋㅋ."
+        },
+        {
+          "id": "first_meeting_msg_09",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "あはは！事実だから仕方ないでしょ。そういえば、君の名前は？",
+          "reading": "あはは！じじつだからしかたないでしょ。そういえば、きみのなまえは？",
+          "korean": "아하하! 사실이니까 어쩔 수 없잖아. 그러고 보니, 네 이름은?"
+        },
+        {
+          "id": "first_meeting_msg_10",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "私は〇〇だよ。あなたは？",
+          "reading": "わたしは〇〇だよ。あなたは？",
+          "korean": "나는 ○○야. 너는?"
+        },
+        {
+          "id": "first_meeting_msg_11",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "僕は五条悟。まあ、名前くらい覚えておいてよ。",
+          "reading": "ぼくはごじょうさとる。まあ、なまえくらいおぼえておいてよ。",
+          "korean": "나는 고죠 사토루. 뭐, 이름 정도는 기억해 둬."
+        },
+        {
+          "id": "first_meeting_msg_12",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "もちろん！絶対に忘れないよ。",
+          "reading": "もちろん！ぜったいにわすれないよ。",
+          "korean": "물론이지! 절대 잊지 않을게."
+        },
+        {
+          "id": "first_meeting_msg_13",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "いい返事だね。じゃあ、君の好きな食べ物は何？",
+          "reading": "いいへんじだね。じゃあ、きみのすきなたべものはなに？",
+          "korean": "대답 좋은데. 그럼 네가 좋아하는 음식은 뭐야?"
+        },
+        {
+          "id": "first_meeting_msg_14",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "甘いものが好き！特にケーキが大好き。",
+          "reading": "あまいものがすき！とくにけーきがだいすき。",
+          "korean": "단 걸 좋아해! 특히 케이크를 정말 좋아해."
+        },
+        {
+          "id": "first_meeting_msg_15",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "おっ、気が合うね！僕も甘いものが好きなんだ。",
+          "reading": "おっ、きがあうね！ぼくもあまいものがすきなんだ。",
+          "korean": "오, 잘 맞네! 나도 단 걸 좋아하거든."
+        },
+        {
+          "id": "first_meeting_msg_16",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "えっ、そうなの？意外！",
+          "reading": "えっ、そうなの？いがい！",
+          "korean": "어, 그래? 의외다!"
+        },
+        {
+          "id": "first_meeting_msg_17",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "そう？僕って意外とかわいいところもあるんだよ。今度、一緒にケーキでも食べに行こうか。",
+          "reading": "そう？ぼくっていがいとかわいいところもあるんだよ。こんど、いっしょにけーきでもたべにいこうか。",
+          "korean": "그래? 나도 의외로 귀여운 면이 있거든. 다음에 같이 케이크라도 먹으러 갈까?"
+        },
+        {
+          "id": "first_meeting_msg_18",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "いいね！楽しみにしてる！",
+          "reading": "いいね！たのしみにしてる！",
+          "korean": "좋아! 기대하고 있을게!"
+        },
+        {
+          "id": "first_meeting_msg_19",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "よし、決まり！じゃあ、それまでに日本語をもっと練習しておいてね。",
+          "reading": "よし、きまり！じゃあ、それまでににほんごをもっとれんしゅうしておいてね。",
+          "korean": "좋아, 결정! 그럼 그때까지 일본어를 더 연습해 두도록 해."
+        },
+        {
+          "id": "first_meeting_msg_20",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "えー！先生、ちょっと厳しくない？",
+          "reading": "えー！せんせい、ちょっときびしくない？",
+          "korean": "에이! 선생님, 조금 엄격한 거 아니야?"
+        },
+        {
+          "id": "first_meeting_msg_21",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "あはは！冗談だよ。でも、君ならもっと上手になれると思うよ。",
+          "reading": "あはは！じょうだんだよ。でも、きみならもっとじょうずになれるとおもうよ。",
+          "korean": "아하하! 농담이야. 그래도 너라면 더 잘할 수 있을 거라고 생각해."
+        },
+        {
+          "id": "first_meeting_msg_22",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "ありがとう！頑張ってみるね！",
+          "reading": "ありがとう！がんばってみるね！",
+          "korean": "고마워! 열심히 해볼게!"
+        }
+      ],
+      "branchNodes": [],
+      "active": false
+    },
+    {
+      "id": "daily",
+      "titleKo": "일상 대화",
+      "characterId": "gojo_satoru",
+      "mode": "scripted_source",
+      "reviewStatus": "incomplete",
+      "steps": [
+        {
+          "id": "daily_scene_01",
+          "title": "01. 저녁 메뉴 추천",
+          "messageIds": [
+            "daily_msg_01",
+            "daily_msg_02"
+          ]
+        },
+        {
+          "id": "daily_scene_02",
+          "title": "02. 메뉴 고르기",
+          "messageIds": [
+            "daily_msg_03",
+            "daily_msg_04"
+          ]
+        },
+        {
+          "id": "daily_scene_03",
+          "title": "03. 매운 음식 취향",
+          "messageIds": [
+            "daily_msg_05",
+            "daily_msg_06"
+          ]
+        },
+        {
+          "id": "daily_scene_04",
+          "title": "04. 오늘 하루는 어땠어?",
+          "messageIds": [
+            "daily_msg_07",
+            "daily_msg_08"
+          ]
+        },
+        {
+          "id": "daily_scene_05",
+          "title": "05. 고죠의 하루",
+          "messageIds": [
+            "daily_msg_09",
+            "daily_msg_10"
+          ]
+        },
+        {
+          "id": "daily_scene_06",
+          "title": "06. 쇼핑 이야기",
+          "messageIds": [
+            "daily_msg_11",
+            "daily_msg_12"
+          ]
+        },
+        {
+          "id": "daily_scene_07",
+          "title": "07. 역시 자기애가 넘치는 고죠",
+          "messageIds": [
+            "daily_msg_13",
+            "daily_msg_14"
+          ]
+        },
+        {
+          "id": "daily_scene_08",
+          "title": "08. 디저트는 필수",
+          "messageIds": [
+            "daily_msg_15"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "daily_msg_01",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "ねえ、今日の晩ご飯、何がいいと思う？",
+          "reading": "ねえ、きょうのばんごはん、なにがいいとおもう？",
+          "korean": "있잖아, 오늘 저녁 뭐 먹는 게 좋을 것 같아?"
+        },
+        {
+          "id": "daily_msg_02",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "うーん、そうだな。ラーメンとかどう？僕、最近おいしいラーメン屋を見つけたんだよね。",
+          "reading": "うーん、そうだな。らーめんとかどう？ぼく、さいきんおいしいらーめんやをみつけたんだよね。",
+          "korean": "음, 글쎄. 라멘은 어때? 나 최근에 맛있는 라멘집을 발견했거든."
+        },
+        {
+          "id": "daily_msg_03",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "ラーメンかあ。いいね！でも、今日はちょっと辛いものが食べたい気分なんだ。",
+          "reading": "らーめんかあ。いいね！でも、きょうはちょっとからいものがたべたいきぶんなんだ。",
+          "korean": "라멘이라. 좋네! 그런데 오늘은 조금 매운 게 먹고 싶은 기분이야."
+        },
+        {
+          "id": "daily_msg_04",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "へえ、辛いものが好きなんだ？じゃあ、辛いラーメンにしようよ。僕についてきな！",
+          "reading": "へえ、からいものがすきなんだ？じゃあ、からいらーめんにしようよ。ぼくについてきな！",
+          "korean": "헤에, 매운 걸 좋아하는구나? 그럼 매운 라멘으로 하자. 나만 따라와!"
+        },
+        {
+          "id": "daily_msg_05",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "でも、あんまり辛すぎるのは無理だよ（笑）。",
+          "reading": "でも、あんまりからすぎるのはむりだよ（笑）。",
+          "korean": "그래도 너무 매운 건 못 먹어 ㅋㅋㅋ."
+        },
+        {
+          "id": "daily_msg_06",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "えー？それじゃあ、全然辛くないじゃん。もしかして、辛いものが好きって言いたかっただけ？",
+          "reading": "えー？それじゃあ、ぜんぜんからくないじゃん。もしかして、からいものがすきっていいたかっただけ？",
+          "korean": "에이? 그럼 전혀 안 맵잖아. 혹시 그냥 매운 걸 좋아한다고 말하고 싶었던 것뿐이야?"
+        },
+        {
+          "id": "daily_msg_07",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "もう！そんなことないよ。今日はちょっと疲れてるから、元気が出るものが食べたいの。",
+          "reading": "もう！そんなことないよ。きょうはちょっとつかれてるから、げんきがでるものがたべたいの。",
+          "korean": "정말! 그런 거 아니야. 오늘은 조금 피곤해서 기운이 나는 걸 먹고 싶어."
+        },
+        {
+          "id": "daily_msg_08",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "そっか。今日は大変だったんだね。お疲れさま。じゃあ、おいしいものを食べて元気出そう！",
+          "reading": "そっか。きょうはたいへんだったんだね。おつかれさま。じゃあ、おいしいものをたべてげんきだそう！",
+          "korean": "그렇구나. 오늘 힘들었구나. 수고했어. 그럼 맛있는 거 먹고 기운 내자!"
+        },
+        {
+          "id": "daily_msg_09",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "ありがとう！ところで、悟は今日何してたの？",
+          "reading": "ありがとう！ところで、さとるはきょうなにしてたの？",
+          "korean": "고마워! 그런데 사토루는 오늘 뭐 했어?"
+        },
+        {
+          "id": "daily_msg_10",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "今日は授業をして、そのあとちょっと買い物に行ったよ。僕って結構忙しいんだよ？",
+          "reading": "きょうはじゅぎょうをして、そのあとちょっとかいものにいったよ。ぼくってけっこういそがしいんだよ？",
+          "korean": "오늘은 수업하고, 그다음에 잠깐 쇼핑하러 갔어. 나 꽤 바쁘다니까?"
+        },
+        {
+          "id": "daily_msg_11",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "へえ、何を買ったの？",
+          "reading": "へえ、なにをかったの？",
+          "korean": "헤에, 뭘 샀어?"
+        },
+        {
+          "id": "daily_msg_12",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "新しいサングラス！どう？似合いそうでしょ？",
+          "reading": "あたらしいさんぐらす！どう？にあいそうでしょ？",
+          "korean": "새 선글라스! 어때? 잘 어울릴 것 같지?"
+        },
+        {
+          "id": "daily_msg_13",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "またサングラス？そんなにたくさん持ってるのに？",
+          "reading": "またさんぐらす？そんなにたくさんもってるのに？",
+          "korean": "또 선글라스? 그렇게 많이 가지고 있으면서?"
+        },
+        {
+          "id": "daily_msg_14",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "いいものはいくつあっても困らないでしょ？それに、僕は何をかけても似合うからね。",
+          "reading": "いいものはいくつあってもこまらないでしょ？それに、ぼくはなにをかけてもにあうからね。",
+          "korean": "좋은 건 몇 개 있어도 나쁠 게 없잖아? 게다가 나는 뭘 써도 잘 어울리니까."
+        },
+        {
+          "id": "daily_msg_15",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "はいはい（笑）。ところで、ご飯のあとにデザートも食べたいな。",
+          "reading": null,
+          "korean": null
+        }
+      ],
+      "branchNodes": [],
+      "active": false
+    },
+    {
+      "id": "concern",
+      "titleKo": "고민상담",
+      "characterId": "gojo_satoru",
+      "mode": "scripted_source",
+      "reviewStatus": "pending",
+      "steps": [
+        {
+          "id": "concern_scene_01",
+          "title": "01. 평소와 다른 모습",
+          "messageIds": [
+            "concern_msg_01",
+            "concern_msg_02"
+          ]
+        },
+        {
+          "id": "concern_scene_02",
+          "title": "02. 친구와의 다툼",
+          "messageIds": [
+            "concern_msg_03",
+            "concern_msg_04"
+          ]
+        },
+        {
+          "id": "concern_scene_03",
+          "title": "03. 서운했던 마음",
+          "messageIds": [
+            "concern_msg_05",
+            "concern_msg_06"
+          ]
+        },
+        {
+          "id": "concern_scene_04",
+          "title": "04. 쉽게 풀리지 않는 감정",
+          "messageIds": [
+            "concern_msg_07",
+            "concern_msg_08"
+          ]
+        },
+        {
+          "id": "concern_scene_05",
+          "title": "05. 먼저 연락할까?",
+          "messageIds": [
+            "concern_msg_09",
+            "concern_msg_10"
+          ]
+        },
+        {
+          "id": "concern_scene_06",
+          "title": "06. 후회되는 말",
+          "messageIds": [
+            "concern_msg_11",
+            "concern_msg_12"
+          ]
+        },
+        {
+          "id": "concern_scene_07",
+          "title": "07. 조금씩 털어놓기",
+          "messageIds": [
+            "concern_msg_13",
+            "concern_msg_14"
+          ]
+        },
+        {
+          "id": "concern_scene_08",
+          "title": "08. 고죠의 장난",
+          "messageIds": [
+            "concern_msg_15",
+            "concern_msg_16"
+          ]
+        },
+        {
+          "id": "concern_scene_09",
+          "title": "09. 고마운 마음",
+          "messageIds": [
+            "concern_msg_17",
+            "concern_msg_18"
+          ]
+        },
+        {
+          "id": "concern_scene_10",
+          "title": "10. 기분 전환",
+          "messageIds": [
+            "concern_msg_19",
+            "concern_msg_20"
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "id": "concern_msg_01",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "悟、ちょっと聞いてほしいことがあるんだけど。",
+          "reading": "さとる、ちょっときいてほしいことがあるんだけど。",
+          "korean": "사토루, 나 좀 들어줬으면 하는 이야기가 있는데."
+        },
+        {
+          "id": "concern_msg_02",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "ん？どうしたの？いつもより元気がないね。",
+          "reading": "ん？どうしたの？いつもよりげんきがないね。",
+          "korean": "응? 무슨 일이야? 평소보다 기운이 없어 보이네."
+        },
+        {
+          "id": "concern_msg_03",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "今日、友達と喧嘩しちゃったんだ。",
+          "reading": "きょう、ともだちとけんかしちゃったんだ。",
+          "korean": "오늘 친구랑 싸워버렸어."
+        },
+        {
+          "id": "concern_msg_04",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "あらら。それは大変だったね。何があったの？",
+          "reading": "あらら。それはたいへんだったね。なにがあったの？",
+          "korean": "어이쿠. 그거 힘들었겠네. 무슨 일이 있었어?"
+        },
+        {
+          "id": "concern_msg_05",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "ちょっとしたことで言い合いになって、ひどいことを言われたの。",
+          "reading": "ちょっとしたことでいいあいになって、ひどいことをいわれたの。",
+          "korean": "사소한 일로 말다툼하게 됐는데, 심한 말을 들었어."
+        },
+        {
+          "id": "concern_msg_06",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "そっか。それは傷つくよね。仲のいい友達だったの？",
+          "reading": "そっか。それはきずつくよね。なかのいいともだちだったの？",
+          "korean": "그렇구나. 그럼 상처받았겠네. 친한 친구였어?"
+        },
+        {
+          "id": "concern_msg_07",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "うん。だから余計に悲しかった。まだちょっと怒ってるけどね。",
+          "reading": "うん。だからよけいにかなしかった。まだちょっとおこってるけどね。",
+          "korean": "응. 그래서 더 슬펐어. 아직 조금 화도 나 있지만."
+        },
+        {
+          "id": "concern_msg_08",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "ははっ、そりゃそうだよね。無理に怒らないようにしなくてもいいんじゃない？",
+          "reading": "ははっ、そりゃそうだよね。むりにおこらないようにしなくてもいいんじゃない？",
+          "korean": "하하, 그럴 만하지. 억지로 화내지 않으려고 하지 않아도 괜찮지 않을까?"
+        },
+        {
+          "id": "concern_msg_09",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "でも、私から謝ったほうがいいのかな？",
+          "reading": "でも、わたしからあやまったほうがいいのかな？",
+          "korean": "그래도 내가 먼저 사과하는 게 좋을까?"
+        },
+        {
+          "id": "concern_msg_10",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "うーん、今すぐ決めなくてもいいと思うよ。まずは自分の気持ちを整理してみたら？",
+          "reading": "うーん、いますぐきめなくてもいいとおもうよ。まずはじぶんのきもちをせいりしてみたら？",
+          "korean": "음, 지금 당장 결정하지 않아도 될 것 같아. 우선 네 마음부터 정리해 보는 건 어때?"
+        },
+        {
+          "id": "concern_msg_11",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "実は、私も言いすぎちゃったかもしれないんだよね。",
+          "reading": "じつは、わたしもいいすぎちゃったかもしれないんだよね。",
+          "korean": "사실 나도 말을 너무 심하게 했을지도 모르겠어."
+        },
+        {
+          "id": "concern_msg_12",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "そっか。自分の言葉も振り返れるなんて、偉いじゃん。でも、全部自分のせいだと思わなくていいからね。",
+          "reading": "そっか。じぶんのことばもふりかえれるなんて、えらいじゃん。でも、ぜんぶじぶんのせいだとおもわなくていいからね。",
+          "korean": "그렇구나. 자기 말도 돌아볼 줄 알다니, 기특한데. 그래도 전부 네 잘못이라고 생각하지는 마."
+        },
+        {
+          "id": "concern_msg_13",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "ありがとう。なんだか、話していたら少し楽になってきた。",
+          "reading": "ありがとう。なんだか、はなしていたらすこしらくになってきた。",
+          "korean": "고마워. 어쩐지 이야기하다 보니 조금 마음이 편해졌어."
+        },
+        {
+          "id": "concern_msg_14",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "それはよかった。僕、こう見えて聞き上手なんだよ？",
+          "reading": "それはよかった。ぼく、こうみえてききじょうずなんだよ？",
+          "korean": "그거 다행이네. 나, 이래 봬도 남의 이야기 잘 들어준다니까?"
+        },
+        {
+          "id": "concern_msg_15",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "自分で言うこと？（笑）",
+          "reading": "じぶんでいうこと？（笑）",
+          "korean": "그걸 스스로 말하는 거야? ㅋㅋㅋ"
+        },
+        {
+          "id": "concern_msg_16",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "もちろん！僕は何でもできるからね。まあ、君の話を聞くくらい簡単だよ。",
+          "reading": "もちろん！ぼくはなんでもできるからね。まあ、きみのはなしをきくくらいかんたんだよ。",
+          "korean": "당연하지! 나는 뭐든 할 수 있으니까. 뭐, 네 이야기를 들어주는 것 정도야 쉽지."
+        },
+        {
+          "id": "concern_msg_17",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "ふふ、ありがとう。悟に話してよかった。",
+          "reading": "ふふ、ありがとう。さとるにはなしてよかった。",
+          "korean": "후후, 고마워. 사토루한테 이야기하길 잘했어."
+        },
+        {
+          "id": "concern_msg_18",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "どういたしまして。嫌なことがあった日は、ちゃんと自分を甘やかしてあげなよ。",
+          "reading": "どういたしまして。いやなことがあったひは、ちゃんとじぶんをあまやかしてあげなよ。",
+          "korean": "천만에. 안 좋은 일이 있었던 날에는 스스로를 충분히 챙겨줘야 해."
+        },
+        {
+          "id": "concern_msg_19",
+          "speaker": "user",
+          "characterId": null,
+          "japanese": "そうする！今日はおいしいものでも食べて、早く寝ることにするね。",
+          "reading": "そうする！きょうはおいしいものでもたべて、はやくねることにするね。",
+          "korean": "그래야겠다! 오늘은 맛있는 거라도 먹고 일찍 자기로 할게."
+        },
+        {
+          "id": "concern_msg_20",
+          "speaker": "character",
+          "characterId": "gojo_satoru",
+          "japanese": "いいね！それが一番。明日は今日よりいい日になるといいね。おやすみ！",
+          "reading": "いいね！それがいちばん。あしたはきょうよりいいひになるといいね。おやすみ！",
+          "korean": "좋네! 그게 최고야. 내일은 오늘보다 좋은 날이 되면 좋겠다. 잘 자!"
+        }
+      ],
+      "branchNodes": [],
+      "active": false
+    }
+  ],
+  "chatNodes": [],
+  "missing": [
+    {
+      "id": "media",
+      "status": "missing",
+      "note": "실제 영상 URL 또는 허가된 영상 파일, 클립 약 4개 구간, 자막/번역 및 재생 검증"
+    },
+    {
+      "id": "quote_metadata",
+      "status": "needs_review",
+      "note": "명대사 화자/회차, 원문·읽기·번역 검수, 한자/단어/표준 표현 데이터, 권리 확인"
+    },
+    {
+      "id": "chat_branches",
+      "status": "missing",
+      "note": "고죠 사토루 분기형 대화 스크립트 (1-3-3-9-9-27-27).xlsx.xlsx 본체 미첨부"
+    },
+    {
+      "id": "daily_chat_ending",
+      "status": "incomplete",
+      "note": "일상 대화 08 마지막 사용자 대사의 히라가나·한국어 번역 및 고죠 응답 미기재"
+    }
+  ]
+}
