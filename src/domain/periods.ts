@@ -1,11 +1,12 @@
-// 일·주 경계 처리. 모든 액션 직전과 열린 화면의 1초 tick에서 호출한다.
-// 기준: 명세 07.1 시간 이벤트 표, 05.3, architecture-decisions C2.
+// 일·주·월 경계 처리. 모든 액션 직전과 열린 화면의 1초 tick에서 호출한다.
+// 기준: 명세 07.1 시간 이벤트 표, 05.3, D07(월 추가 토큰), architecture-decisions C2.
 // 놓친 날짜만큼 누적 지급하지 않는다: 경계를 몇 번 넘었든 현재 날짜 기준으로 한 번만 재설정한다(07.1).
 
 import { weeklyAffinity } from './affinity'
 import { ensureTodayMissions } from './mission'
+import { renewMonthlyTokens } from './plan'
 import { DAILY_FREE_TOKENS, SUPER_DAILY_CHATS, type RootState, type WeeklySnapshot } from './state'
-import { kstDateKey, kstWeekKey } from './time'
+import { kstDateKey, kstMonthKey, kstWeekKey } from './time'
 
 // 캐릭터 id → 더미 참가자 주간 점수 합(D4). 로컬 사용자 점수와 분리해서 더한다.
 export type DummyWeeklyScores = Record<string, number>
@@ -73,6 +74,8 @@ function closeWeek(state: RootState, weekKey: string, dummy: DummyWeeklyScores):
 // | 같은 날짜      | 동기화           | 그대로                                         |
 // | 이전 날짜      | 동기화           | 일일 재설정, 날짜 갱신                         |
 // | 이전 주차      | 동기화           | 일일 재설정 + 지난 주 마감(스냅샷·결과 대기)   |
+// | 이전 달        | 동기화           | 일일 재설정 + 월 추가 토큰 갱신(D07)           |
+// 주·달 경계는 날짜 경계와 함께 오므로 날짜가 바뀐 분기 안에서 본다. 지난 달 = 지난 날짜 키의 'YYYY-MM'.
 // 어느 경우든 끝에 오늘 미션 목록을 맞춘다(05.3). 이미 오늘 목록이면 같은 객체를 돌려줘 저장이 일어나지 않는다.
 export function syncPeriods(state: RootState, nowMs: number, dummy: DummyWeeklyScores): RootState {
   const dateKey = kstDateKey(nowMs)
@@ -88,6 +91,9 @@ export function syncPeriods(state: RootState, nowMs: number, dummy: DummyWeeklyS
   let next = resetDaily(state)
   if (previous.weekKey !== weekKey && state.user !== null) {
     next = closeWeek(next, previous.weekKey, dummy)
+  }
+  if (previous.dateKey.slice(0, 7) !== kstMonthKey(nowMs)) {
+    next = renewMonthlyTokens(next)
   }
   return ensureTodayMissions({ ...next, periods: { dateKey, weekKey } }, dateKey)
 }

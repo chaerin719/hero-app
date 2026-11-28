@@ -1,11 +1,13 @@
 // 온보딩·저장·요금제·시계 시험(채팅은 chat.test.ts).
-// 기준: 명세 QA Q01·Q02·Q12·Q30, D01·D07, architecture-decisions D3.
+// 기준: 명세 QA Q01·Q02·Q12·Q19·Q30, D01·D06·D07, architecture-decisions D3.
 import { describe, expect, it } from 'vitest'
 import { clockNow, startClockOnInput } from './clock'
 import { onboardedFixture } from './fixtures'
-import { completeOnboarding } from './onboarding'
+import { totalAffinity } from './affinity'
+import { changeLearningTarget, completeOnboarding } from './onboarding'
 import { changePlan } from './plan'
 import { toggleSaved } from './saved'
+import { completeSession, startSession, unfinishedSession } from './session'
 import { createInitialState } from './state'
 
 const NOW = Date.parse('2026-11-25T03:00:00Z')
@@ -53,5 +55,32 @@ describe('시계', () => {
     expect(clockNow(frozen, 50_000)).toBe(1000)
     const running = startClockOnInput(frozen, 50_000)
     expect(clockNow(running, 53_000)).toBe(4000)
+  })
+})
+
+describe('학습 대상 변경(D06)', () => {
+  it('같은 작품·캐릭터를 다시 고르면 무변경', () => {
+    const start = onboardedFixture()
+    const out = changeLearningTarget(start, 'jujutsu_kaisen', 'gojo_satoru')
+    expect(out.result).toEqual({ kind: 'unchanged' })
+    expect(out.state).toBe(start)
+  })
+
+  it('바꾸기 전에 시작한 세션의 보상은 시작 때 캐릭터에 귀속되고, 과거 원장은 그대로', () => {
+    const started = startSession(onboardedFixture(), { contentType: 'SCRIPT', contentId: 'q1' }, NOW, 's1')
+    const changed = changeLearningTarget(started.state, 'jujutsu_kaisen', 'itadori_yuji')
+    const completed = completeSession(changed.state, 's1', NOW)
+    expect(changed.result).toEqual({ kind: 'changed' })
+    expect(completed.state.user?.selectedCharacterId).toBe('itadori_yuji')
+    expect(totalAffinity(completed.state.ledger, 'gojo_satoru')).toBe(10)
+    expect(totalAffinity(completed.state.ledger, 'itadori_yuji')).toBe(0)
+  })
+
+  it('바꾼 뒤 같은 콘텐츠는 이전 캐릭터 세션을 이어 하지 않는다', () => {
+    const started = startSession(onboardedFixture(), { contentType: 'SCRIPT', contentId: 'q1' }, NOW, 's1')
+    const changed = changeLearningTarget(started.state, 'jujutsu_kaisen', 'itadori_yuji')
+    expect(unfinishedSession(changed.state, { contentType: 'SCRIPT', contentId: 'q1' })).toBeUndefined()
+    const back = changeLearningTarget(changed.state, 'jujutsu_kaisen', 'gojo_satoru')
+    expect(unfinishedSession(back.state, { contentType: 'SCRIPT', contentId: 'q1' })?.id).toBe('s1')
   })
 })

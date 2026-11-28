@@ -6,13 +6,19 @@ import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { completeChat, grantAdCredit, type AdResult, type ChatExchange, type CompleteChatResult } from '@/domain/chat'
 import { startClockOnInput } from '@/domain/clock'
-import { completeOnboarding, selectCharacter, type OnboardingInput, type OnboardingResult } from '@/domain/onboarding'
+import {
+  changeLearningTarget,
+  completeOnboarding,
+  type LearningTargetResult,
+  type OnboardingInput,
+  type OnboardingResult,
+} from '@/domain/onboarding'
 import { syncPeriods } from '@/domain/periods'
 import { changePlan, type ChangePlanResult } from '@/domain/plan'
 import { completeReviewItem, openReviewRun, restartReviewRun, type ReviewItemResult } from '@/domain/review'
 import { toggleSaved, writeMemo, type SaveInput } from '@/domain/saved'
 import { completeSession, startSession, type CompleteResult, type StartInput, type StartResult } from '@/domain/session'
-import { createInitialState, type PlanId, type RootState } from '@/domain/state'
+import { createInitialState, type PlanId, type ReminderRepeat, type RootState } from '@/domain/state'
 import { preparedState, type PreparedId } from '@/data/prepared'
 import { reviewableItems } from '@/data/savedContent'
 import { dummyWeeklyScores } from '@/data/ranking'
@@ -36,8 +42,9 @@ type Actions = {
   grantAdCredit(adId: string): AdResult
   completeChat(exchange: ChatExchange): CompleteChatResult
   changePlan(planId: PlanId): ChangePlanResult
-  selectCharacter(animeId: string, characterId: string): void
+  changeLearningTarget(animeId: string, characterId: string): LearningTargetResult
   setNotification(key: string, value: boolean): void
+  setReminder(repeat: ReminderRepeat, time: string): void
   setDisplay(key: 'showReading' | 'showKorean', value: boolean): void
   acknowledgeLevelUp(): void
   acknowledgeWeeklyResult(): void
@@ -169,14 +176,20 @@ function createStore(set: SetState, get: GetState): HeroStore {
       return out.result
     },
 
-    selectCharacter(animeId, characterId) {
+    changeLearningTarget(animeId, characterId) {
       const { state } = synced()
-      set(selectCharacter(state, animeId, characterId))
+      const out = changeLearningTarget(state, animeId, characterId)
+      set(out.state)
+      return out.result
     },
 
     setNotification(key, value) {
       const settings = get().settings
       set({ settings: { ...settings, notifications: { ...settings.notifications, [key]: value } } })
+    },
+
+    setReminder(repeat, time) {
+      set({ settings: { ...get().settings, reminderRepeat: repeat, reminderTime: time } })
     },
 
     setDisplay(key, value) {
@@ -197,11 +210,35 @@ function createStore(set: SetState, get: GetState): HeroStore {
   }
 }
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+// 저장값을 초기 상태 위에 얹는다. 최상위 값이 둘 다 객체면 한 단계 더 얹어(settings·wallet 등),
+// 필드가 생기기 전의 저장값에도 새 필드의 초기값이 채워지게 한다. persist 기본 병합은 최상위만 얹는다.
+// 기준: Zustand persist 'merge' 옵션(깊은 병합 예시) — https://zustand.docs.pmnd.rs/reference/integrations/persisting-store-data
+function mergeStored(stored: unknown, current: HeroStore): HeroStore {
+  if (!isPlainObject(stored)) {
+    return current
+  }
+  const merged: Record<string, unknown> = { ...current }
+  for (const [key, value] of Object.entries(stored)) {
+    const base = merged[key]
+    if (isPlainObject(base) && isPlainObject(value)) {
+      merged[key] = { ...base, ...value }
+      continue
+    }
+    merged[key] = value
+  }
+  return merged as HeroStore
+}
+
 export const useHeroStore = create<HeroStore>()(
   persist(createStore, {
     name: STORAGE_KEY,
     version: STORAGE_VERSION,
     partialize: pickRootState,
+    merge: mergeStored,
   }),
 )
 

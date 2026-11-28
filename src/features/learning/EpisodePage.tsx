@@ -17,7 +17,7 @@ import { formatClock } from '@/lib/format'
 import { PATHS, clipsPath } from '@/lib/paths'
 import { useHeroStore } from '@/lib/store'
 import { PlayIcon } from './PlayerIcons'
-import { TokenBadge } from './TokenBadge'
+import { TokenBadge } from '@/components/ui/TokenBadge'
 import { useStartLearning } from './useStartLearning'
 
 const FULL_LABEL: Record<FullAccess['kind'], string> = {

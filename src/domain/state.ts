@@ -124,13 +124,21 @@ export type ClockSetting =
   | { kind: 'frozen'; atMs: number }
   | { kind: 'running'; baseMs: number; realStartMs: number }
 
+// 마지막 동기화의 KST 날짜·주차. 달 경계(D07)는 dateKey의 'YYYY-MM'으로 본다.
 export type Periods = {
   dateKey: string
   weekKey: string
 }
 
+// 학습 리마인드 반복(07-2 '매일'). 실제 알림은 보내지 않고 설정만 저장·복원한다(OS 푸시 미연동).
+export type ReminderRepeat = 'daily' | 'weekdays' | 'off'
+
 export type Settings = {
+  // 07-2 켜기/끄기 항목. 키 = 항목 이름(review·event·notice).
   notifications: Record<string, boolean>
+  reminderRepeat: ReminderRepeat
+  // 'HH:MM'
+  reminderTime: string
   showReading: boolean
   showKorean: boolean
 }
@@ -156,6 +164,14 @@ export type RootState = {
   periods: Periods | null
   missions: DailyMissions | null
   reviewRun: ReviewRun | null
+}
+
+// 07-2 켜기/끄기 항목의 처음 값(Figma 9-3132: 복습 켜짐 · 이벤트 꺼짐 · 공지 켜짐).
+export const DEFAULT_NOTIFICATIONS: Record<string, boolean> = { review: true, event: false, notice: true }
+
+// 저장값에 없는 항목(항목이 생기기 전 저장값)은 처음 값으로 본다.
+export function notificationEnabled(settings: Settings, key: string): boolean {
+  return settings.notifications[key] ?? DEFAULT_NOTIFICATIONS[key] ?? false
 }
 
 export const DAILY_FREE_TOKENS = 3
@@ -185,7 +201,9 @@ export function createInitialState(): RootState {
     weeklyResult: { kind: 'none' },
     levelUp: { kind: 'none' },
     settings: {
-      notifications: { study: true, ranking: true, event: false },
+      notifications: { ...DEFAULT_NOTIFICATIONS },
+      reminderRepeat: 'daily',
+      reminderTime: '20:00',
       showReading: true,
       showKorean: true,
     },

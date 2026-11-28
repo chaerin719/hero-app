@@ -11,7 +11,7 @@ import { featuredDialogue, findCharacter } from '@/data/content'
 import { ownedTokens } from '@/domain/session'
 import { PATHS } from '@/lib/paths'
 import { useHeroStore } from '@/lib/store'
-import { TokenBadge } from './TokenBadge'
+import { TokenBadge } from '@/components/ui/TokenBadge'
 
 const VIDEO_COVER = '/assets/scene/jjk_beach.webp'
 

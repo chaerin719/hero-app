@@ -84,6 +84,10 @@
   --color-review-card-to: #6d3fd1;
   --color-scrim-review-scene: #05081a99;
 
+  /* 마이페이지 원값: 07-1 멤버십 카드(9:3104)·07-4 현재 요금제 카드(9:3223) 그라데이션. */
+  --color-membership-from: #1668d9;
+  --color-membership-to: #6d3fd1;
+
   --shadow-card: 0 8px 24px 0 #00000059;
   --shadow-select: 0 4px 4px 0 #1668d985;
   --shadow-dialogue: 0 6px 9px #0a142e29;

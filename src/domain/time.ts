@@ -36,6 +36,17 @@ export function kstMonthKey(ms: number): string {
   return kstIso(ms).slice(0, 7)
 }
 
+// 다음 KST 달의 1일 날짜 키(07-4 다음 결제일 — 월 갱신은 KST 달력 월, D07).
+export function nextKstMonthStartKey(ms: number): string {
+  const [yearText, monthText] = kstMonthKey(ms).split('-')
+  const year = Number(yearText)
+  const month = Number(monthText)
+  if (month === 12) {
+    return `${year + 1}-01-01`
+  }
+  return `${year}-${String(month + 1).padStart(2, '0')}-01`
+}
+
 export function kstWeekKey(ms: number): string {
   const mondayMs = startOfKstDayMs(ms) - daysSinceKstMonday(ms) * DAY_MS
   return kstDateKey(mondayMs)

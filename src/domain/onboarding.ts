@@ -44,11 +44,25 @@ export function completeOnboarding(
   return { state: { ...state, user }, result: { kind: 'done' } }
 }
 
-// 학습 설정(07-3)에서 캐릭터를 바꾼다. 과거 진행 데이터는 캐릭터별 원장에 그대로 남는다(Q19).
-// TODO(5-6): D06 — 진행 중 세션·채팅 요청이 있으면 변경 차단.
-export function selectCharacter(state: RootState, animeId: string, characterId: string): RootState {
-  if (state.user === null) {
-    return state
+export type LearningTargetResult = { kind: 'changed' } | { kind: 'unchanged' }
+
+// 학습 설정(07-3)에서 작품·캐릭터를 바꾼다(D06). 고를 수 있는 캐릭터인지는 화면이 콘텐츠 표로 거른다.
+// 명세 D06은 "진행 중 요청 완료 또는 취소 후 변경"이지만 막지 않고 바꾼다:
+// 진행 중인 것의 귀속 캐릭터가 이미 고정돼 있어(학습 세션·오늘의 복습·채팅 요청이 각자 characterId를 가짐) 바꿔도 보상이 옮겨 가지 않고,
+// 미완료 학습 세션은 이어하기용으로 계속 남아 막으면 설정이 영영 잠긴다(E17 '저장 후 변경').
+// 과거 진행(원장·세션·저장함)은 캐릭터별로 그대로 남는다(Q19).
+export function changeLearningTarget(
+  state: RootState,
+  animeId: string,
+  characterId: string,
+): { state: RootState; result: LearningTargetResult } {
+  const user = state.user
+  if (user === null) {
+    return { state, result: { kind: 'unchanged' } }
   }
-  return { ...state, user: { ...state.user, selectedAnimeId: animeId, selectedCharacterId: characterId } }
+  if (user.selectedAnimeId === animeId && user.selectedCharacterId === characterId) {
+    return { state, result: { kind: 'unchanged' } }
+  }
+  const next = { ...user, selectedAnimeId: animeId, selectedCharacterId: characterId }
+  return { state: { ...state, user: next }, result: { kind: 'changed' } }
 }

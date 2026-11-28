@@ -12,7 +12,7 @@ import { Screen } from '@/components/ui/Screen'
 import { DIALOGUES, characterName, findAnime, findCharacter, type Dialogue } from '@/data/content'
 import { PATHS } from '@/lib/paths'
 import { useHeroStore } from '@/lib/store'
-import { TokenBadge } from './TokenBadge'
+import { TokenBadge } from '@/components/ui/TokenBadge'
 import { useStartLearning } from './useStartLearning'
 
 // 필터 상태 전이:

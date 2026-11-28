@@ -12,7 +12,7 @@ import { isContentCompleted, ownedTokens } from '@/domain/session'
 import { formatClock } from '@/lib/format'
 import { PATHS } from '@/lib/paths'
 import { useHeroStore } from '@/lib/store'
-import { TokenBadge } from './TokenBadge'
+import { TokenBadge } from '@/components/ui/TokenBadge'
 import { useStartLearning } from './useStartLearning'
 
 export function ClipListPage() {

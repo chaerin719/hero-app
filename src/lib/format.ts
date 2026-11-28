@@ -51,3 +51,9 @@ export function formatChatAccess(access: ChatAccess): string {
   }
   return `${access.remaining}회`
 }
+
+// 'YYYY-MM-DD' → '12월 1일'(07-4 다음 결제일).
+export function formatMonthDay(dateKey: string): string {
+  const [, monthText, dayText] = dateKey.split('-')
+  return `${Number(monthText)}월 ${Number(dayText)}일`
+}

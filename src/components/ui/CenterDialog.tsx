@@ -47,3 +47,18 @@ export function DialogHeading({ title, description, compact = false }: HeadingPr
     </div>
   )
 }
+
+type BalanceProps = {
+  label: string
+  value: string
+}
+
+// 확인 창 안의 잔액 줄(03-8 35:4278 '보유 토큰' · 03-9 35:4292 '현재 보유 토큰'): 연한 배경 상자, 이름 14px · 값 17px 브랜드.
+export function DialogBalance({ label, value }: BalanceProps) {
+  return (
+    <div className="flex w-full items-center justify-between rounded-[12px] bg-bg-base px-[14px] py-md whitespace-nowrap">
+      <span className="text-body-m font-medium text-text-secondary">{label}</span>
+      <span className="text-[17px] font-bold text-text-brand">{value}</span>
+    </div>
+  )
+}
