@@ -21,6 +21,8 @@ export type Character = {
   id: string
   animeId: string
   nameKo: string
+  // 문장 안에서 부르는 이름(03-10 '고죠와 조금 더 가까워졌어요').
+  shortNameKo: string
   nameJa: string
   // 01-3에서 고를 수 있는지. 고를 수 없는 캐릭터는 흐리게 보인다(Figma 01-3).
   selectable: boolean
@@ -52,11 +54,17 @@ export type Dialogue = {
   id: string
   animeId: string
   episodeId: string | null
+  // 03-5 '1기' 필터와 03-6 배지('1기 7화'). 화수를 모르면 null — 배지는 '1기'만.
+  season: number
+  episodeNumber: number | null
   speakerCharacterId: string
   japanese: string
   reading: string
   korean: string
   wordIds: string[]
+  // 03-5 썸네일·03-6 장면. 없으면 화면이 명대사 그라데이션으로 대체한다.
+  thumbnailImage: string | null
+  sceneImage: string | null
 }
 
 export type Word = {
@@ -121,6 +129,7 @@ export const CHARACTERS: Character[] = [
     id: 'gojo_satoru',
     animeId: 'jujutsu_kaisen',
     nameKo: '고죠 사토루',
+    shortNameKo: '고죠',
     nameJa: '五条悟',
     selectable: true,
     selectImage: '/assets/character/gojo_satoru/select.webp',
@@ -132,6 +141,7 @@ export const CHARACTERS: Character[] = [
     id: 'geto_suguru',
     animeId: 'jujutsu_kaisen',
     nameKo: '게토 스구루',
+    shortNameKo: '게토',
     nameJa: '夏油傑',
     selectable: false,
     selectImage: '/assets/character/geto_suguru/select.webp',
@@ -143,6 +153,7 @@ export const CHARACTERS: Character[] = [
     id: 'itadori_yuji',
     animeId: 'jujutsu_kaisen',
     nameKo: '이타도리 유지',
+    shortNameKo: '이타도리',
     nameJa: '虎杖悠仁',
     selectable: false,
     selectImage: '/assets/character/itadori_yuji/select.webp',
@@ -154,6 +165,7 @@ export const CHARACTERS: Character[] = [
     id: 'fushiguro_megumi',
     animeId: 'jujutsu_kaisen',
     nameKo: '후시구로 메구미',
+    shortNameKo: '메구미',
     nameJa: '伏黒恵',
     selectable: false,
     selectImage: '/assets/character/fushiguro_megumi/select.webp',
@@ -165,6 +177,7 @@ export const CHARACTERS: Character[] = [
     id: 'nanami_kento',
     animeId: 'jujutsu_kaisen',
     nameKo: '나나미 켄토',
+    shortNameKo: '나나미',
     nameJa: '七海建人',
     selectable: false,
     selectImage: null,
@@ -176,6 +189,7 @@ export const CHARACTERS: Character[] = [
     id: 'kugisaki_nobara',
     animeId: 'jujutsu_kaisen',
     nameKo: '쿠기사키 노바라',
+    shortNameKo: '노바라',
     nameJa: '釘崎野薔薇',
     selectable: false,
     selectImage: null,
@@ -213,6 +227,82 @@ export const CLIPS: Clip[] = [
   { id: 'jjk_s01e01_clip3', episodeId: 'jjk_s01e01', title: '첫 주령', startSec: 600, endSec: 660 },
 ]
 
+// 명대사 목록 = Figma 03-5에 보이는 고죠 명대사 5개 + seed 5개(모두 검수 전).
+// Figma 명대사의 읽기·단어는 Figma 03-6(大丈夫·僕·最強)을 따르고, 나머지 읽기·단어는 임시로 채웠다.
+// TODO(고객 콘텐츠 4): 명대사 확정본(원문·읽기·뜻·화자·회차 확인)으로 교체.
+const FIGMA_DIALOGUES: Dialogue[] = [
+  {
+    id: 'jjk_quote_gojo_saikyou',
+    animeId: 'jujutsu_kaisen',
+    episodeId: null,
+    season: 1,
+    episodeNumber: 7,
+    speakerCharacterId: 'gojo_satoru',
+    japanese: '大丈夫、僕 最強だから',
+    reading: 'だいじょうぶ、ぼく さいきょう だから',
+    korean: '괜찮아, 나는 최강이니까',
+    wordIds: ['w_daijoubu', 'w_boku', 'w_saikyou'],
+    thumbnailImage: '/assets/scene/jjk_gojo_portrait.webp',
+    sceneImage: '/assets/scene/jjk_gojo_blindfold.webp',
+  },
+  {
+    id: 'jjk_quote_gojo_tatakau',
+    animeId: 'jujutsu_kaisen',
+    episodeId: null,
+    season: 1,
+    episodeNumber: null,
+    speakerCharacterId: 'gojo_satoru',
+    japanese: '君は何のために戦う？',
+    reading: 'きみは なんのために たたかう？',
+    korean: '넌 무엇을 위해 싸우는 거지?',
+    wordIds: ['w_kimi', 'w_tatakau'],
+    thumbnailImage: '/assets/scene/jjk_gojo_portrait.webp',
+    sceneImage: '/assets/scene/jjk_gojo_portrait.webp',
+  },
+  {
+    id: 'jjk_quote_gojo_noroi',
+    animeId: 'jujutsu_kaisen',
+    episodeId: null,
+    season: 1,
+    episodeNumber: null,
+    speakerCharacterId: 'gojo_satoru',
+    japanese: '愛ほど歪んだ呪いはないよ',
+    reading: 'あいほど ゆがんだ のろいは ないよ',
+    korean: '사랑만큼 뒤틀린 저주는 없어',
+    wordIds: ['w_ai', 'w_yugamu', 'w_noroi'],
+    thumbnailImage: '/assets/scene/jjk_geto_portrait.webp',
+    sceneImage: '/assets/scene/jjk_geto_portrait.webp',
+  },
+  {
+    id: 'jjk_quote_gojo_risou',
+    animeId: 'jujutsu_kaisen',
+    episodeId: null,
+    season: 1,
+    episodeNumber: null,
+    speakerCharacterId: 'gojo_satoru',
+    japanese: '理想だけでは世界は変わらない',
+    reading: 'りそうだけでは せかいは かわらない',
+    korean: '이상만으로는 세상을 바꿀 수 없어',
+    wordIds: ['w_risou', 'w_sekai', 'w_kawaru'],
+    thumbnailImage: '/assets/scene/jjk_geto_portrait.webp',
+    sceneImage: '/assets/scene/jjk_geto_portrait.webp',
+  },
+  {
+    id: 'jjk_quote_gojo_nantoka',
+    animeId: 'jujutsu_kaisen',
+    episodeId: null,
+    season: 1,
+    episodeNumber: null,
+    speakerCharacterId: 'gojo_satoru',
+    japanese: 'ま、なんとかなるでしょ',
+    reading: 'ま、なんとかなるでしょ',
+    korean: '뭐, 어떻게든 되겠지',
+    wordIds: ['w_nantoka'],
+    thumbnailImage: '/assets/scene/jjk_gojo_portrait.webp',
+    sceneImage: '/assets/scene/jjk_gojo_portrait.webp',
+  },
+]
+
 // seed 화자는 이름 문자열뿐이라 순서대로 캐릭터 id를 붙였다(seed: 이타도리·메구미·나나미·고죠·쿠기사키).
 const SPEAKER_BY_DIALOGUE_ID: Record<string, string> = {
   jjk_quote_01: 'itadori_yuji',
@@ -226,18 +316,23 @@ const WORD_IDS_BY_DIALOGUE_ID: Record<string, string[]> = {
   jjk_quote_01: ['w_tsuyoi', 'w_hito', 'w_tasukeru'],
 }
 
-export const DIALOGUES: Dialogue[] = seed.dialogues.map(toDialogue)
+export const DIALOGUES: Dialogue[] = [...FIGMA_DIALOGUES, ...seed.dialogues.map(toDialogue)]
 
 function toDialogue(raw: (typeof seed.dialogues)[number]): Dialogue {
+  const fromEpisodeOne = raw.id === 'jjk_quote_01'
   return {
     id: raw.id,
     animeId: raw.animeId,
-    episodeId: raw.id === 'jjk_quote_01' ? 'jjk_s01e01' : null,
+    episodeId: fromEpisodeOne ? 'jjk_s01e01' : null,
+    season: 1,
+    episodeNumber: fromEpisodeOne ? 1 : null,
     speakerCharacterId: SPEAKER_BY_DIALOGUE_ID[raw.id] ?? 'gojo_satoru',
     japanese: raw.japanese,
     reading: raw.reading,
     korean: raw.korean,
     wordIds: WORD_IDS_BY_DIALOGUE_ID[raw.id] ?? [],
+    thumbnailImage: null,
+    sceneImage: null,
   }
 }
 
@@ -246,6 +341,18 @@ export const WORDS: Word[] = [
   { id: 'w_tsuyoi', japanese: '強い', reading: 'つよい', korean: '강하다' },
   { id: 'w_hito', japanese: '人', reading: 'ひと', korean: '사람' },
   { id: 'w_tasukeru', japanese: '助ける', reading: 'たすける', korean: '돕다' },
+  { id: 'w_daijoubu', japanese: '大丈夫', reading: 'だいじょうぶ', korean: '괜찮다, 문제없다' },
+  { id: 'w_boku', japanese: '僕', reading: 'ぼく', korean: '나 (남성 1인칭)' },
+  { id: 'w_saikyou', japanese: '最強', reading: 'さいきょう', korean: '최강, 가장 강함' },
+  { id: 'w_kimi', japanese: '君', reading: 'きみ', korean: '너, 자네' },
+  { id: 'w_tatakau', japanese: '戦う', reading: 'たたかう', korean: '싸우다' },
+  { id: 'w_ai', japanese: '愛', reading: 'あい', korean: '사랑' },
+  { id: 'w_yugamu', japanese: '歪む', reading: 'ゆがむ', korean: '뒤틀리다, 일그러지다' },
+  { id: 'w_noroi', japanese: '呪い', reading: 'のろい', korean: '저주' },
+  { id: 'w_risou', japanese: '理想', reading: 'りそう', korean: '이상' },
+  { id: 'w_sekai', japanese: '世界', reading: 'せかい', korean: '세계, 세상' },
+  { id: 'w_kawaru', japanese: '変わる', reading: 'かわる', korean: '바뀌다, 변하다' },
+  { id: 'w_nantoka', japanese: '何とか', reading: 'なんとか', korean: '어떻게든' },
 ]
 
 // TODO(5-2): 전사 교정본으로 교체. 지금은 1화 대사 일부.
@@ -309,6 +416,27 @@ export function cuesOf(episodeId: string): Cue[] {
 
 export function characterName(characterId: string): string {
   return findCharacter(characterId)?.nameKo ?? characterId
+}
+
+export function characterShortName(characterId: string): string {
+  return findCharacter(characterId)?.shortNameKo ?? characterId
+}
+
+// 명대사 출처 표시(03-6 배지): '1기 7화' 또는 화수를 모르면 '1기'.
+export function dialogueSourceLabel(dialogue: Dialogue): string {
+  if (dialogue.episodeNumber === null) {
+    return `${dialogue.season}기`
+  }
+  return `${dialogue.season}기 ${dialogue.episodeNumber}화`
+}
+
+// 03-1 명대사 카드 표지: 선택 캐릭터의 첫 명대사. 없으면 목록의 첫 명대사.
+export function featuredDialogue(characterId: string): Dialogue | undefined {
+  const own = DIALOGUES.find((dialogue) => dialogue.speakerCharacterId === characterId)
+  if (own !== undefined) {
+    return own
+  }
+  return DIALOGUES[0]
 }
 
 export type Sentence = {

@@ -60,6 +60,15 @@
   --color-scrim-top: #05081a59;
   --color-scrim-bottom: #05081acc;
 
+  /* 학습 화면 원값: 03-1 영상 표지 스크림(9:1949), 명대사 표지 그라데이션(9:1963), 03-6 장면 스크림(9:2203), 03-10 완료 원(35:3786). */
+  --color-scrim-cover: #05081a40;
+  --color-scrim-scene-top: #05081a73;
+  --color-scrim-scene-bottom: #05081a80;
+  --color-quote-from: #2b3063;
+  --color-quote-to: #8b5cf6;
+  --color-done-from: #3db8ff;
+  --color-done-to: #8b5cf6;
+
   --shadow-card: 0 8px 24px 0 #00000059;
   --shadow-select: 0 4px 4px 0 #1668d985;
   --shadow-dialogue: 0 6px 9px #0a142e29;
@@ -116,4 +125,10 @@ body {
   to {
     width: 100%;
   }
+}
+
+/* 모바일 화면 틀 안에서는 스크롤 막대를 그리지 않는다(Figma 402px 폭 그대로, 명세 04장 가로 스크롤 없음).
+   데스크톱 Chrome의 스크롤 막대(15px)가 본문 폭을 줄여 Figma 배치와 어긋났다. */
+#root * {
+  scrollbar-width: none;
 }

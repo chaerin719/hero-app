@@ -30,8 +30,13 @@ export function SessionPage() {
     navigate(resultPath(sessionId), { replace: true, state })
   }
 
+  // 명대사는 완료 버튼으로만 완료한다(D03). 뒤로는 보상 없이 목록으로(E05 — 세션은 남아 이어하기가 된다).
+  function leaveScript() {
+    navigate(PATHS.script)
+  }
+
   if (session.contentType === 'SCRIPT') {
-    return <ScriptDetail dialogueId={session.contentId} onComplete={complete} />
+    return <ScriptDetail dialogueId={session.contentId} onComplete={complete} onExit={leaveScript} />
   }
   return <VideoSession contentType={session.contentType} contentId={session.contentId} onExit={complete} />
 }
