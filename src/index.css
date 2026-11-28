@@ -44,7 +44,26 @@
   --radius-xl: 24px;
   --radius-full: 999px;
 
+  /* 홈 Glass HUD·대사창·진행 막대: Figma 35-3136의 원값(색상 변수 아님)을 이름 붙여 한곳에 둔다. */
+  --color-glass-profile: #91afeb47;
+  --color-glass-profile-border: #d7e8ff66;
+  --color-glass-avatar-border: #e8f0ffe6;
+  --color-glass-chip: #e5edffe6;
+  --color-glass-chip-border: #ffffffa6;
+  --color-glass-action: #e7eeffd6;
+  --color-glass-action-border: #ffffffe6;
+  --color-glass-dialogue: #e5edffe0;
+  --color-glass-dialogue-border: #ffffffcc;
+  --color-glass-track: #e2ecffa3;
+  --color-progress-fill: #3daeff;
+  --color-progress-fill-border: #e6f5ff;
+  --color-scrim-top: #05081a59;
+  --color-scrim-bottom: #05081acc;
+
   --shadow-card: 0 8px 24px 0 #00000059;
+  --shadow-select: 0 4px 4px 0 #1668d985;
+  --shadow-dialogue: 0 6px 9px #0a142e29;
+  --text-shadow-on-photo: 0 1px 3px #0a142ee6;
   --shadow-glow: 0 0 24px 0 #3db8ff73;
 
   /* 글꼴 단계: Figma Text Style 이름(Display, Title/L·M·S, Body/L·M, Label/L·M, Caption, JP/*) */
@@ -87,4 +106,14 @@ body {
   font-family: var(--font-sans);
   color: var(--color-text-primary);
   background: #1b1d2e;
+}
+
+/* 01-5 입장 중 진행 막대(길이는 NicknamePage의 ENTERING_MS). */
+@keyframes entering-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
 }

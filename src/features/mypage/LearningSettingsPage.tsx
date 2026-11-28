@@ -44,6 +44,7 @@ export function LearningSettingsPage() {
             value={character.id}
             title={character.nameKo}
             selected={user.selectedCharacterId === character.id}
+            disabled={!character.selectable}
             onSelect={choose}
           />
         ))}

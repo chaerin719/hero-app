@@ -4,13 +4,17 @@
 // TODO(5-2): 클립 구간·자막·단어·명대사 확정본으로 교체(plan.md 7절 콘텐츠 1~4).
 
 import seed from '@/data/seed/hero_content_seed_v1.json'
+import type { BackgroundId } from '@/domain/level'
 
+// 이미지 경로는 public/assets 기준(명세 10장 파일명 규칙). 없으면 null — 화면은 글자 대체를 그린다.
 export type Anime = {
   id: string
   titleKo: string
   titleJa: string
+  // 01-3 캐릭터 선택에 보이는 순서(Figma 01-3 순서).
   characterIds: string[]
   active: boolean
+  coverImage: string | null
 }
 
 export type Character = {
@@ -18,6 +22,11 @@ export type Character = {
   animeId: string
   nameKo: string
   nameJa: string
+  // 01-3에서 고를 수 있는지. 고를 수 없는 캐릭터는 흐리게 보인다(Figma 01-3).
+  selectable: boolean
+  selectImage: string | null
+  spriteImage: string | null
+  avatarImage: string | null
   homeLine: { japanese: string; korean: string }
 }
 
@@ -70,17 +79,42 @@ export type Cue = {
 
 const JJK = seed.anime[0]
 
+// TODO(고객 결정 1·2): 선택 범위와 캐릭터 목록. 지금은 권장안(주술회전·고죠만 동작, 나머지 출시 예정)과 Figma 01-2·01-3 목록을 따른다.
 export const ANIME: Anime[] = [
   {
     id: JJK?.id ?? 'jujutsu_kaisen',
     titleKo: JJK?.titleKo ?? '주술회전',
     titleJa: '呪術廻戦',
-    characterIds: JJK?.characterIds ?? [],
+    characterIds: ['gojo_satoru', 'geto_suguru', 'itadori_yuji', 'fushiguro_megumi'],
     active: true,
+    coverImage: '/assets/anime/jujutsu_kaisen/cover.webp',
   },
-  // TODO(고객 결정 1): 선택 범위 — 권장안은 다른 작품을 '출시 예정'으로 표시.
-  { id: 'coming_soon_1', titleKo: '출시 예정', titleJa: '', characterIds: [], active: false },
+  {
+    id: 'naruto',
+    titleKo: '나루토',
+    titleJa: 'NARUTO',
+    characterIds: [],
+    active: false,
+    coverImage: '/assets/anime/naruto/cover.webp',
+  },
+  {
+    id: 'demon_slayer',
+    titleKo: '귀멸의칼날',
+    titleJa: '鬼滅の刃',
+    characterIds: [],
+    active: false,
+    coverImage: '/assets/anime/demon_slayer/cover.webp',
+  },
 ]
+
+// 홈 레벨별 배경(02-1·02-4~02-6). 파일이 없으면 화면이 색 그라데이션으로 대체한다(02-4 예외).
+// TODO(5-7): 카페·레스토랑·연회장 배경 Figma에서 받기.
+export const BACKGROUND_IMAGES: Record<BackgroundId, string | null> = {
+  shrine: '/assets/background/shrine.webp',
+  cafe: null,
+  restaurant: null,
+  banquet: null,
+}
 
 export const CHARACTERS: Character[] = [
   {
@@ -88,13 +122,32 @@ export const CHARACTERS: Character[] = [
     animeId: 'jujutsu_kaisen',
     nameKo: '고죠 사토루',
     nameJa: '五条悟',
+    selectable: true,
+    selectImage: '/assets/character/gojo_satoru/select.webp',
+    spriteImage: '/assets/character/gojo_satoru/sprite.webp',
+    avatarImage: '/assets/character/gojo_satoru/avatar.webp',
     homeLine: { japanese: '初めて見る顔だね。今日から一緒に勉強してみようか？', korean: '처음 보는 얼굴이네. 오늘부터 같이 공부해 볼까?' },
+  },
+  {
+    id: 'geto_suguru',
+    animeId: 'jujutsu_kaisen',
+    nameKo: '게토 스구루',
+    nameJa: '夏油傑',
+    selectable: false,
+    selectImage: '/assets/character/geto_suguru/select.webp',
+    spriteImage: null,
+    avatarImage: null,
+    homeLine: { japanese: '久しぶりだね。', korean: '오랜만이네.' },
   },
   {
     id: 'itadori_yuji',
     animeId: 'jujutsu_kaisen',
     nameKo: '이타도리 유지',
     nameJa: '虎杖悠仁',
+    selectable: false,
+    selectImage: '/assets/character/itadori_yuji/select.webp',
+    spriteImage: null,
+    avatarImage: null,
     homeLine: { japanese: 'よろしくな！一緒に頑張ろうぜ。', korean: '잘 부탁해! 같이 힘내자.' },
   },
   {
@@ -102,6 +155,10 @@ export const CHARACTERS: Character[] = [
     animeId: 'jujutsu_kaisen',
     nameKo: '후시구로 메구미',
     nameJa: '伏黒恵',
+    selectable: false,
+    selectImage: '/assets/character/fushiguro_megumi/select.webp',
+    spriteImage: null,
+    avatarImage: null,
     homeLine: { japanese: '…始めるぞ。', korean: '…시작한다.' },
   },
   {
@@ -109,6 +166,10 @@ export const CHARACTERS: Character[] = [
     animeId: 'jujutsu_kaisen',
     nameKo: '나나미 켄토',
     nameJa: '七海建人',
+    selectable: false,
+    selectImage: null,
+    spriteImage: null,
+    avatarImage: null,
     homeLine: { japanese: '時間内に終わらせましょう。', korean: '시간 안에 끝냅시다.' },
   },
   {
@@ -116,6 +177,10 @@ export const CHARACTERS: Character[] = [
     animeId: 'jujutsu_kaisen',
     nameKo: '쿠기사키 노바라',
     nameJa: '釘崎野薔薇',
+    selectable: false,
+    selectImage: null,
+    spriteImage: null,
+    avatarImage: null,
     homeLine: { japanese: 'さっさと始めるわよ！', korean: '얼른 시작하자!' },
   },
 ]
@@ -198,6 +263,10 @@ export const CUES: Cue[] = [
   },
 ]
 
+export function findAnime(animeId: string): Anime | undefined {
+  return ANIME.find((anime) => anime.id === animeId)
+}
+
 export function findCharacter(characterId: string): Character | undefined {
   return CHARACTERS.find((character) => character.id === characterId)
 }
@@ -218,8 +287,20 @@ export function findWord(wordId: string): Word | undefined {
   return WORDS.find((word) => word.id === wordId)
 }
 
+// 작품의 선택 목록(01-3·07-3). 순서는 Anime.characterIds를 따른다.
 export function charactersOf(animeId: string): Character[] {
-  return CHARACTERS.filter((character) => character.animeId === animeId)
+  const anime = findAnime(animeId)
+  if (anime === undefined) {
+    return []
+  }
+  const roster: Character[] = []
+  for (const characterId of anime.characterIds) {
+    const character = findCharacter(characterId)
+    if (character !== undefined) {
+      roster.push(character)
+    }
+  }
+  return roster
 }
 
 export function cuesOf(episodeId: string): Cue[] {
