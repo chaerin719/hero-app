@@ -32,14 +32,18 @@ export function CenterDialog({ screenId, label, children, onDismiss }: Props) {
 type HeadingProps = {
   title: string
   description: string
+  // 06-6·06-7(35:3990·35:4068)은 설명 14px, 글자 상자 높이 1.2배(Figma 'normal' 줄 높이).
+  compact?: boolean
 }
 
 // 03-8 제목(22px)·설명(15px).
-export function DialogHeading({ title, description }: HeadingProps) {
+export function DialogHeading({ title, description, compact = false }: HeadingProps) {
+  const descriptionClass = compact ? 'text-[14px]' : 'text-[15px]'
+  const leadingClass = compact ? 'leading-[1.2]' : ''
   return (
-    <div className="flex w-full flex-col items-center gap-xs text-center">
+    <div className={`flex w-full flex-col items-center gap-xs text-center ${leadingClass}`}>
       <h2 className="text-[22px] font-bold text-text-primary">{title}</h2>
-      <p className="text-[15px] text-text-secondary">{description}</p>
+      <p className={`${descriptionClass} text-text-secondary`}>{description}</p>
     </div>
   )
 }

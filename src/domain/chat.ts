@@ -1,5 +1,5 @@
-// 채팅 이용권과 채팅 완료 보상. 성공 시 이용권 차감과 +5°를 한 번에 반영한다.
-// 기준: 명세 06.1 요금제, 06.3 채팅 및 광고, 05.1(chatRequestId 유일), QA Q23·Q25·Q26.
+// 채팅 이용권·광고 이용권과 채팅 완료 보상. 성공 시 이용권 차감과 +5°를 한 번에 반영한다.
+// 기준: 명세 06.1 요금제, 06.3 채팅 및 광고, 05.1(chatRequestId 유일), E08·E09, QA Q23·Q25·Q26.
 
 import { grantAffinity } from './affinity'
 import { requireUser, type RootState, type Wallet } from './state'
@@ -24,9 +24,12 @@ export type ChatExchange = {
 
 export type ChatAccess = { kind: 'unlimited' } | { kind: 'count'; remaining: number }
 
+// 채팅을 보낼 수 있는지: FREE 0회 → 광고(06-6), SUPER 0회 → 다음 날·PREMIUM 안내(06.3).
+export type ChatGate = { kind: 'open' } | { kind: 'needAd' } | { kind: 'dailyLimit' }
+
 export type CompleteChatResult = { kind: 'completed' } | { kind: 'noCredit' } | { kind: 'duplicate' }
 
-export type AdResult = { kind: 'granted' } | { kind: 'limitReached' }
+export type AdResult = { kind: 'granted' } | { kind: 'duplicate' } | { kind: 'limitReached' }
 
 export function chatAccess(state: RootState): ChatAccess {
   const plan = requireUser(state).planId
@@ -37,6 +40,17 @@ export function chatAccess(state: RootState): ChatAccess {
     return { kind: 'count', remaining: state.wallet.superChatRemaining }
   }
   return { kind: 'count', remaining: state.wallet.freeChatCredits }
+}
+
+export function chatGate(state: RootState): ChatGate {
+  const access = chatAccess(state)
+  if (access.kind === 'unlimited' || access.remaining > 0) {
+    return { kind: 'open' }
+  }
+  if (requireUser(state).planId === 'SUPER') {
+    return { kind: 'dailyLimit' }
+  }
+  return { kind: 'needAd' }
 }
 
 // FREE는 광고 이용권, SUPER는 일일 5회에서 차감, PREMIUM은 차감 없음. 부족하면 null.
@@ -58,7 +72,8 @@ function spendChat(state: RootState): Wallet | null {
   return { ...wallet, freeChatCredits: wallet.freeChatCredits - 1 }
 }
 
-// 채팅 요청 상태(draft → pending → success|failed)는 화면이 가진다. 이 함수는 success 때만 호출한다.
+// 채팅 요청 상태(draft → pending → failed)는 화면이 가진다. 이 함수는 정상 응답 때만 호출한다.
+// 같은 requestId 재요청(재시도·연속 호출)은 원장 키가 막아 차감·지급이 다시 일어나지 않는다(06.3, Q24).
 export function completeChat(
   state: RootState,
   exchange: ChatExchange,
@@ -90,16 +105,20 @@ export function completeChat(
   return { state: granted.state, result: { kind: 'completed' } }
 }
 
-// 광고 시청 완료 → FREE 채팅 이용권 +1, 하루 5회까지.
-// TODO(5-5): adId별 1회 지급(연속 호출 중복 방지).
-export function grantAdCredit(state: RootState): { state: RootState; result: AdResult } {
-  if (state.wallet.adsCompletedToday >= DAILY_AD_LIMIT) {
+export function adsWatchedToday(state: RootState): number {
+  return state.completedAdIdsToday.length
+}
+
+// 광고 정상 완료 → FREE 채팅 이용권 +1. adId별 1회(같은 광고 완료 연속 호출은 무지급), 하루 5회까지(Q25).
+// 중단한 광고는 이 함수를 부르지 않는다(06.3 중단 시 둘 다 미증가).
+export function grantAdCredit(state: RootState, adId: string): { state: RootState; result: AdResult } {
+  if (state.completedAdIdsToday.includes(adId)) {
+    return { state, result: { kind: 'duplicate' } }
+  }
+  if (adsWatchedToday(state) >= DAILY_AD_LIMIT) {
     return { state, result: { kind: 'limitReached' } }
   }
-  const wallet = {
-    ...state.wallet,
-    freeChatCredits: state.wallet.freeChatCredits + 1,
-    adsCompletedToday: state.wallet.adsCompletedToday + 1,
-  }
-  return { state: { ...state, wallet }, result: { kind: 'granted' } }
+  const wallet = { ...state.wallet, freeChatCredits: state.wallet.freeChatCredits + 1 }
+  const completedAdIdsToday = [...state.completedAdIdsToday, adId]
+  return { state: { ...state, wallet, completedAdIdsToday }, result: { kind: 'granted' } }
 }

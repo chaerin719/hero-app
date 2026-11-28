@@ -10,10 +10,10 @@ describe('syncPeriods', () => {
     const before = Date.parse('2026-11-25T14:59:00Z')
     const after = Date.parse('2026-11-25T15:00:01Z')
     const synced = syncPeriods(onboardedFixture(), before, DUMMY)
-    const used = { ...synced, wallet: { ...synced.wallet, dailyTokens: 1, adsCompletedToday: 5, freeChatCredits: 2 } }
+    const used = { ...synced, wallet: { ...synced.wallet, dailyTokens: 1, freeChatCredits: 2 }, completedAdIdsToday: ['ad1', 'ad2'] }
     const next = syncPeriods(used, after, DUMMY)
     expect(next.wallet.dailyTokens).toBe(3)
-    expect(next.wallet.adsCompletedToday).toBe(0)
+    expect(next.completedAdIdsToday).toEqual([])
     expect(next.wallet.freeChatCredits).toBe(2)
   })
 

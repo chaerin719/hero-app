@@ -24,6 +24,8 @@ export type Character = {
   // 문장 안에서 부르는 이름(03-10 '고죠와 조금 더 가까워졌어요').
   shortNameKo: string
   nameJa: string
+  // 이름 읽기(06-1 목록·06-2 머리·말풍선 이름표, Figma 'ごじょう さとる').
+  nameReadingJa: string
   // 01-3에서 고를 수 있는지. 고를 수 없는 캐릭터는 흐리게 보인다(Figma 01-3).
   selectable: boolean
   selectImage: string | null
@@ -146,6 +148,7 @@ export const CHARACTERS: Character[] = [
     nameKo: '고죠 사토루',
     shortNameKo: '고죠',
     nameJa: '五条悟',
+    nameReadingJa: 'ごじょう さとる',
     selectable: true,
     selectImage: '/assets/character/gojo_satoru/select.webp',
     spriteImage: '/assets/character/gojo_satoru/sprite.webp',
@@ -158,6 +161,7 @@ export const CHARACTERS: Character[] = [
     nameKo: '게토 스구루',
     shortNameKo: '게토',
     nameJa: '夏油傑',
+    nameReadingJa: 'げとう すぐる',
     selectable: false,
     selectImage: '/assets/character/geto_suguru/select.webp',
     spriteImage: null,
@@ -170,6 +174,7 @@ export const CHARACTERS: Character[] = [
     nameKo: '이타도리 유지',
     shortNameKo: '이타도리',
     nameJa: '虎杖悠仁',
+    nameReadingJa: 'いたどり ゆうじ',
     selectable: false,
     selectImage: '/assets/character/itadori_yuji/select.webp',
     spriteImage: null,
@@ -182,6 +187,7 @@ export const CHARACTERS: Character[] = [
     nameKo: '후시구로 메구미',
     shortNameKo: '메구미',
     nameJa: '伏黒恵',
+    nameReadingJa: 'ふしぐろ めぐみ',
     selectable: false,
     selectImage: '/assets/character/fushiguro_megumi/select.webp',
     spriteImage: null,
@@ -194,6 +200,7 @@ export const CHARACTERS: Character[] = [
     nameKo: '나나미 켄토',
     shortNameKo: '나나미',
     nameJa: '七海建人',
+    nameReadingJa: 'ななみ けんと',
     selectable: false,
     selectImage: null,
     spriteImage: null,
@@ -206,6 +213,7 @@ export const CHARACTERS: Character[] = [
     nameKo: '쿠기사키 노바라',
     shortNameKo: '노바라',
     nameJa: '釘崎野薔薇',
+    nameReadingJa: 'くぎさき のばら',
     selectable: false,
     selectImage: null,
     spriteImage: null,

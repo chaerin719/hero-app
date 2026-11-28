@@ -17,9 +17,9 @@ function resetDaily(state: RootState): RootState {
       ...state.wallet,
       dailyTokens: DAILY_FREE_TOKENS,
       superChatRemaining: SUPER_DAILY_CHATS,
-      adsCompletedToday: 0,
       fullUsedToday: 0,
     },
+    completedAdIdsToday: [],
   }
 }
 

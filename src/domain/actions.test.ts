@@ -1,9 +1,7 @@
-// 온보딩·저장·복습·채팅·요금제·시계 시험.
-// 기준: 명세 QA Q01·Q02·Q12·Q23·Q25·Q30, D01·D07, architecture-decisions D3.
+// 온보딩·저장·요금제·시계 시험(채팅은 chat.test.ts).
+// 기준: 명세 QA Q01·Q02·Q12·Q30, D01·D07, architecture-decisions D3.
 import { describe, expect, it } from 'vitest'
-import { totalAffinity } from './affinity'
 import { clockNow, startClockOnInput } from './clock'
-import { completeChat, grantAdCredit } from './chat'
 import { onboardedFixture } from './fixtures'
 import { completeOnboarding } from './onboarding'
 import { changePlan } from './plan'
@@ -35,34 +33,6 @@ describe('저장', () => {
     const removed = toggleSaved(saved, item, NOW)
     expect(saved.saved).toHaveLength(1)
     expect(removed.saved).toHaveLength(0)
-  })
-})
-
-describe('채팅', () => {
-  it('FREE 이용권 1개로 정상 응답하면 이용권 0, +5', () => {
-    const fixture = onboardedFixture()
-    const withCredit = { ...fixture, wallet: { ...fixture.wallet, freeChatCredits: 1 } }
-    const exchange = {
-      requestId: 'r1',
-      characterId: 'gojo_satoru',
-      nextNodeId: 'n2',
-      userMessage: { japanese: 'はい', reading: 'はい', korean: '네' },
-      reply: { japanese: 'うん', reading: 'うん', korean: '응' },
-    }
-    const { state, result } = completeChat(withCredit, exchange, NOW)
-    expect(result).toEqual({ kind: 'completed' })
-    expect(state.wallet.freeChatCredits).toBe(0)
-    expect(totalAffinity(state.ledger, 'gojo_satoru')).toBe(5)
-  })
-
-  it('광고 완료는 하루 5회까지 이용권 +1', () => {
-    let state = onboardedFixture()
-    for (let count = 0; count < 5; count += 1) {
-      state = grantAdCredit(state).state
-    }
-    const sixth = grantAdCredit(state)
-    expect(state.wallet.freeChatCredits).toBe(5)
-    expect(sixth.result).toEqual({ kind: 'limitReached' })
   })
 })
 

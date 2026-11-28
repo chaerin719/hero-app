@@ -24,7 +24,6 @@ export type Wallet = {
   monthlyGrantedThisMonth: number
   freeChatCredits: number
   superChatRemaining: number
-  adsCompletedToday: number
   fullUsedToday: number
   freeTrialUsed: boolean
 }
@@ -146,6 +145,9 @@ export type RootState = {
   memos: Record<string, string>
   activityDays: string[]
   chats: Record<string, ChatThread>
+  // 오늘 정상 완료한 광고 id(06.3 adId별 1회). 개수 = 오늘 광고 시청 횟수. 자정에 비운다.
+  // 지갑 밖에 둔 까닭: persist 기본 병합은 최상위 키만 채워, 옛 저장값에도 초기값 []가 들어간다.
+  completedAdIdsToday: string[]
   weeklySnapshots: WeeklySnapshot[]
   weeklyResult: WeeklyResult
   levelUp: LevelUp
@@ -169,7 +171,6 @@ export function createInitialState(): RootState {
       monthlyGrantedThisMonth: 0,
       freeChatCredits: 0,
       superChatRemaining: SUPER_DAILY_CHATS,
-      adsCompletedToday: 0,
       fullUsedToday: 0,
       freeTrialUsed: false,
     },
@@ -179,6 +180,7 @@ export function createInitialState(): RootState {
     memos: {},
     activityDays: [],
     chats: {},
+    completedAdIdsToday: [],
     weeklySnapshots: [],
     weeklyResult: { kind: 'none' },
     levelUp: { kind: 'none' },

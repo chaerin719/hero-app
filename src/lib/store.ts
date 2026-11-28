@@ -33,7 +33,7 @@ type Actions = {
   openTodayReview(): void
   completeReviewItem(itemKey: string): ReviewItemResult
   restartTodayReview(): void
-  grantAdCredit(): AdResult
+  grantAdCredit(adId: string): AdResult
   completeChat(exchange: ChatExchange): CompleteChatResult
   changePlan(planId: PlanId): ChangePlanResult
   selectCharacter(animeId: string, characterId: string): void
@@ -57,6 +57,7 @@ function pickRootState(store: RootState): RootState {
     memos: store.memos,
     activityDays: store.activityDays,
     chats: store.chats,
+    completedAdIdsToday: store.completedAdIdsToday,
     weeklySnapshots: store.weeklySnapshots,
     weeklyResult: store.weeklyResult,
     levelUp: store.levelUp,
@@ -147,9 +148,9 @@ function createStore(set: SetState, get: GetState): HeroStore {
       set(restartReviewRun(state, now))
     },
 
-    grantAdCredit() {
+    grantAdCredit(adId) {
       const { state } = synced()
-      const out = grantAdCredit(state)
+      const out = grantAdCredit(state, adId)
       set(out.state)
       return out.result
     },

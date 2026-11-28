@@ -1,7 +1,7 @@
 // 경로 표: 명세 09.4 경로(React Router 문법) ↔ 화면. 모달 화면은 경로 없이 각 화면 안에서 띄운다.
 // 기준: 명세 03장 화면 45개, 09.4, design/plan.md 8절 4-3.
 // 모달·상태 화면 위치: 01-5(닉네임 화면 상태) · 01-6·02-2·02-3(홈) · 02-4~02-6(홈 레벨별 배경) · 03-8·03-9(목록 화면) ·
-// 03-4(영상 화면 탭) · 04-3~04-6(복습 카드 화면 상태 — 오늘의 복습 /review/today/play, 저장함 복습 /review/practice) · 05-3(AppShell 전역) · 06-3~06-5(채팅방 상태) · 06-6·06-7(채팅 목록).
+// 03-4(영상 화면 탭) · 04-3~04-6(복습 카드 화면 상태 — 오늘의 복습 /review/today/play, 저장함 복습 /review/practice) · 05-3(AppShell 전역) · 06-3~06-5(채팅방 상태) · 06-6·06-7(채팅 목록·채팅방 — 이용권이 없을 때).
 
 import { createBrowserRouter, Navigate } from 'react-router'
 import { ChatListPage } from '@/features/chat/ChatListPage'
