@@ -1,0 +1,20 @@
+# hero-app
+
+애니 캐릭터 기반 일본어 학습 웹앱.
+
+## 사전 요구 사항
+
+- Node.js 22 이상: [nodejs.org](https://nodejs.org) LTS 설치
+- Git: [git-scm.com](https://git-scm.com) 설치 (Mac은 첫 `git` 실행 시 설치 안내)
+
+## 실행 방법
+
+> **폴더 경로에 한글 금지.** 한글이 들어간 경로에서는 실행 도중 강제 종료됨.
+
+1. `git clone https://github.com/chaerin719/hero-app.git` : 저장소 복제
+2. `cd hero-app` : 저장소 폴더로 이동
+3. `mkdir public/media` : 영상 폴더 생성
+4. `public/media` 폴더에 `jjk_s01e01_720p.mp4` 배치
+5. `npm install` : 필요한 라이브러리 설치
+6. `npm run dev` : 개발 서버 실행
+7. 터미널에 표시된 주소(예: `http://localhost:5173`) 접속

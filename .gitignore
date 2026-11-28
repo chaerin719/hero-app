@@ -23,6 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
-# 로컬 영상(외주/media 연결, 저장소에 넣지 않음)
+# 로컬 영상
 public/media
 .env
+
+# 로컬 작업 문서
+AGENTS.md
+docs/
