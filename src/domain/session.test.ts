@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import { onboardedFixture } from './fixtures'
 import { totalAffinity } from './affinity'
-import { completeSession, ownedTokens, startSession } from './session'
+import { completeSession, fullAccessOf, isContentCompleted, ownedTokens, startSession } from './session'
 
 const NOW = Date.parse('2026-11-25T03:00:00Z')
 
@@ -128,5 +128,83 @@ describe('명대사 학습', () => {
     const { state, result } = startSession(empty, { contentType: 'SCRIPT', contentId: 'q1' }, NOW, 's1')
     expect(result.kind).toBe('insufficientTokens')
     expect(state.sessions).toEqual([])
+  })
+})
+
+// 2막 영상 흐름(03-2 → 03-11 → 03-8 → 03-3/03-4 → 03-10). 기준: 명세 06.1(전체 영상 이용 조건), 06.2, 05.1(FULL +50°·CLIP +10°), D03, 03-11(완료 여부).
+describe('전체 영상', () => {
+  it('FREE 첫 사용자는 무료 체험이 남아 있다', () => {
+    expect(fullAccessOf(onboardedFixture())).toEqual({ kind: 'freeTrial' })
+  })
+
+  it('무료 체험으로 시작하면 토큰은 그대로고 체험을 쓴 것으로 바뀐다', () => {
+    const { state, result } = startSession(onboardedFixture(), { contentType: 'FULL', contentId: 'e1' }, NOW, 's1')
+    expect(result).toEqual({ kind: 'started', sessionId: 's1' })
+    expect(ownedTokens(state.wallet)).toBe(3)
+    expect(fullAccessOf(state)).toEqual({ kind: 'freeTrialUsed' })
+  })
+
+  it('완료하면 +50°를 전체 영상 유일 키로 지급한다', () => {
+    const started = startSession(onboardedFixture(), { contentType: 'FULL', contentId: 'e1' }, NOW, 's1').state
+    const { state, result } = completeSession(started, 's1', NOW)
+    expect(result).toEqual({ kind: 'completed', grant: { kind: 'granted', amount: 50 } })
+    expect(state.ledger.map((grant) => grant.key)).toEqual(['content:FULL:gojo_satoru:e1'])
+  })
+
+  it('완료 전 이탈(새로고침)한 전체 영상은 체험을 다시 쓰지 않고 이어 본다', () => {
+    const first = startSession(onboardedFixture(), { contentType: 'FULL', contentId: 'e1' }, NOW, 's1')
+    const again = startSession(first.state, { contentType: 'FULL', contentId: 'e1' }, NOW, 's2')
+    expect(again.result).toEqual({ kind: 'resumed', sessionId: 's1' })
+  })
+
+  it('SUPER는 하루 1회, 쓰고 나면 오늘은 막힌다', () => {
+    const fixture = onboardedFixture()
+    const user = fixture.user
+    if (user === null) {
+      throw new Error('fixture user')
+    }
+    const superUser = { ...fixture, user: { ...user, planId: 'SUPER' as const } }
+    expect(fullAccessOf(superUser)).toEqual({ kind: 'superDaily' })
+    const first = startSession(superUser, { contentType: 'FULL', contentId: 'e1' }, NOW, 's1')
+    const done = completeSession(first.state, 's1', NOW).state
+    expect(fullAccessOf(done)).toEqual({ kind: 'superDailyUsed' })
+    expect(startSession(done, { contentType: 'FULL', contentId: 'e2' }, NOW, 's2').result).toEqual({ kind: 'fullLimit' })
+  })
+
+  it('PREMIUM은 무제한', () => {
+    const fixture = onboardedFixture()
+    const user = fixture.user
+    if (user === null) {
+      throw new Error('fixture user')
+    }
+    const premium = { ...fixture, user: { ...user, planId: 'PREMIUM' as const } }
+    const first = startSession(premium, { contentType: 'FULL', contentId: 'e1' }, NOW, 's1')
+    const done = completeSession(first.state, 's1', NOW).state
+    expect(fullAccessOf(done)).toEqual({ kind: 'unlimited' })
+    expect(startSession(done, { contentType: 'FULL', contentId: 'e1' }, NOW, 's2').result.kind).toBe('started')
+  })
+})
+
+describe('클립', () => {
+  it('시작하면 토큰 3개가 2개, 완료하면 +10°', () => {
+    const started = startSession(onboardedFixture(), { contentType: 'CLIP', contentId: 'c1' }, NOW, 's1')
+    const { state, result } = completeSession(started.state, 's1', NOW)
+    expect(ownedTokens(started.state.wallet)).toBe(2)
+    expect(result).toEqual({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
+    expect(state.ledger.map((grant) => grant.key)).toEqual(['content:CLIP:gojo_satoru:c1'])
+  })
+
+  it('클립을 시작해도 전체 영상 무료 체험은 남는다', () => {
+    const { state } = startSession(onboardedFixture(), { contentType: 'CLIP', contentId: 'c1' }, NOW, 's1')
+    expect(fullAccessOf(state)).toEqual({ kind: 'freeTrial' })
+  })
+
+  it('완료 여부는 지금 캐릭터로 완료한 세션이 있을 때만 참', () => {
+    const started = startSession(onboardedFixture(), { contentType: 'CLIP', contentId: 'c1' }, NOW, 's1').state
+    expect(isContentCompleted(started, 'gojo_satoru', 'CLIP', 'c1')).toBe(false)
+    const done = completeSession(started, 's1', NOW).state
+    expect(isContentCompleted(done, 'gojo_satoru', 'CLIP', 'c1')).toBe(true)
+    expect(isContentCompleted(done, 'geto_suguru', 'CLIP', 'c1')).toBe(false)
+    expect(isContentCompleted(done, 'gojo_satoru', 'CLIP', 'c2')).toBe(false)
   })
 })

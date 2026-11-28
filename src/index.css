@@ -69,6 +69,13 @@
   --color-done-from: #3db8ff;
   --color-done-to: #8b5cf6;
 
+  /* 영상 학습 원값: 03-2 옆 회차 카드(9:2003)·회차 카드 스크림(9:2006), 03-3 플레이어 스크림(9:2043)·재생 막대(9:2059). */
+  --color-peek-prev-to: #8189b8;
+  --color-scrim-episode-top: #05081a0d;
+  --color-scrim-episode-bottom: #05081ab3;
+  --color-scrim-player-bottom: #05081a8c;
+  --color-player-track: #ffffff66;
+
   --shadow-card: 0 8px 24px 0 #00000059;
   --shadow-select: 0 4px 4px 0 #1668d985;
   --shadow-dialogue: 0 6px 9px #0a142e29;

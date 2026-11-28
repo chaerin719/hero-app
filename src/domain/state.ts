@@ -109,6 +109,8 @@ export type RootState = {
   ledger: AffinityGrant[]
   sessions: LearningSession[]
   saved: SavedItem[]
+  // 영상 메모장(03-3). 키 = 회차 id.
+  memos: Record<string, string>
   activityDays: string[]
   chats: Record<string, ChatThread>
   weeklySnapshots: WeeklySnapshot[]
@@ -141,6 +143,7 @@ export function createInitialState(): RootState {
     ledger: [],
     sessions: [],
     saved: [],
+    memos: {},
     activityDays: [],
     chats: {},
     weeklySnapshots: [],

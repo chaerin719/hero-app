@@ -3,8 +3,9 @@
 // 완료는 completeSession 한 곳에서 처리하고 03-10으로 보낸다. 보상 표시값은 이동 상태로 넘긴다.
 
 import { Navigate, useNavigate, useParams } from 'react-router'
+import { findClip } from '@/data/content'
 import { findSession } from '@/domain/session'
-import { PATHS, resultPath } from '@/lib/paths'
+import { PATHS, clipsPath, resultPath } from '@/lib/paths'
 import { useHeroStore } from '@/lib/store'
 import { ScriptDetail } from './ScriptDetail'
 import { VideoSession } from './VideoSession'
@@ -30,13 +31,23 @@ export function SessionPage() {
     navigate(resultPath(sessionId), { replace: true, state })
   }
 
-  // 명대사는 완료 버튼으로만 완료한다(D03). 뒤로는 보상 없이 목록으로(E05 — 세션은 남아 이어하기가 된다).
-  function leaveScript() {
-    navigate(PATHS.script)
+  // 완료 없이 나가면 보상 없이 고른 목록으로(E05 — 세션은 남아 이어하기가 된다).
+  // 명대사는 완료 버튼으로만 완료한다(D03). 영상은 완료 규칙(watch90)을 못 채웠을 때만 여기로 온다.
+  function leave() {
+    if (session?.contentType === 'SCRIPT') {
+      navigate(PATHS.script)
+      return
+    }
+    const clip = session?.contentType === 'CLIP' ? findClip(session.contentId) : undefined
+    if (clip !== undefined) {
+      navigate(clipsPath(clip.episodeId))
+      return
+    }
+    navigate(PATHS.video)
   }
 
   if (session.contentType === 'SCRIPT') {
-    return <ScriptDetail dialogueId={session.contentId} onComplete={complete} onExit={leaveScript} />
+    return <ScriptDetail dialogueId={session.contentId} onComplete={complete} onExit={leave} />
   }
-  return <VideoSession contentType={session.contentType} contentId={session.contentId} onExit={complete} />
+  return <VideoSession contentType={session.contentType} contentId={session.contentId} onComplete={complete} onLeave={leave} />
 }

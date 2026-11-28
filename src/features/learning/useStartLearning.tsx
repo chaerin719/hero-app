@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import type { ContentType } from '@/domain/state'
 import { ownedTokens } from '@/domain/session'
-import { sessionPath } from '@/lib/paths'
+import { clipsPath, sessionPath } from '@/lib/paths'
 import { useHeroStore } from '@/lib/store'
 import { FullLimitModal } from './FullLimitModal'
 import { TokenConfirmModal } from './TokenConfirmModal'
@@ -28,7 +28,7 @@ type Dialog =
   | { kind: 'none' }
   | { kind: 'confirm'; target: Target; pending: boolean }
   | { kind: 'shortage' }
-  | { kind: 'fullLimit' }
+  | { kind: 'fullLimit'; episodeId: string }
 
 export function useStartLearning() {
   const navigate = useNavigate()
@@ -46,7 +46,7 @@ export function useStartLearning() {
       setDialog({ kind: 'shortage' })
       return
     }
-    setDialog({ kind: 'fullLimit' })
+    setDialog({ kind: 'fullLimit', episodeId: target.contentId })
   }
 
   function request(target: Target) {
@@ -73,6 +73,13 @@ export function useStartLearning() {
     begin(dialog.target)
   }
 
+  // 전체 보기 제한 안내의 '클립 보기'는 그 회차의 클립 선택(03-11)으로 간다.
+  function openClips() {
+    if (dialog.kind === 'fullLimit') {
+      navigate(clipsPath(dialog.episodeId))
+    }
+  }
+
   let modal = null
   if (dialog.kind === 'confirm') {
     modal = <TokenConfirmModal owned={ownedTokens(wallet)} pending={dialog.pending} onConfirm={confirm} onCancel={close} />
@@ -81,7 +88,7 @@ export function useStartLearning() {
     modal = <TokenShortageModal owned={ownedTokens(wallet)} onClose={close} />
   }
   if (dialog.kind === 'fullLimit') {
-    modal = <FullLimitModal onClose={close} />
+    modal = <FullLimitModal onClips={openClips} onClose={close} />
   }
 
   return { request, modal }

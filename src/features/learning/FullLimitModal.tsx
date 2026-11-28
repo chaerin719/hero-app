@@ -7,10 +7,11 @@ import { Modal } from '@/components/ui/Modal'
 import { PATHS } from '@/lib/paths'
 
 type Props = {
+  onClips: () => void
   onClose: () => void
 }
 
-export function FullLimitModal({ onClose }: Props) {
+export function FullLimitModal({ onClips, onClose }: Props) {
   const navigate = useNavigate()
   function openPricing() {
     navigate(PATHS.pricing)
@@ -19,7 +20,7 @@ export function FullLimitModal({ onClose }: Props) {
     <Modal screenId="03-2-limit" title="전체 보기를 모두 사용했어요" onDismiss={onClose}>
       <p className="text-body-m text-text-tertiary">클립으로 학습하거나 요금제를 바꿔 보세요.</p>
       <div className="mt-xl flex gap-sm">
-        <Button variant="secondary" block onClick={onClose}>
+        <Button variant="secondary" block onClick={onClips}>
           클립 보기
         </Button>
         <Button block onClick={openPricing}>

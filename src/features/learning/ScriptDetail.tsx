@@ -9,7 +9,7 @@ import { BackButton } from '@/components/ui/BackButton'
 import { Button } from '@/components/ui/Button'
 import { FallbackImage } from '@/components/ui/FallbackImage'
 import { WordCard } from '@/components/ui/WordCard'
-import { dialogueSourceLabel, findCharacter, findDialogue, findWord, type Word } from '@/data/content'
+import { dialogueSourceLabel, findCharacter, findDialogue, findWords } from '@/data/content'
 import { isSaved } from '@/domain/saved'
 import { speakJapanese } from '@/lib/speech'
 import { useHeroStore } from '@/lib/store'
@@ -43,13 +43,7 @@ export function ScriptDetail({ dialogueId, onComplete, onExit }: Props) {
   const episodeId = dialogue.episodeId
   const speaker = findCharacter(dialogue.speakerCharacterId)
   const dialogueSaved = isSaved(state, 'dialogue', dialogue.id)
-  const words: Word[] = []
-  for (const wordId of dialogue.wordIds) {
-    const word = findWord(wordId)
-    if (word !== undefined) {
-      words.push(word)
-    }
-  }
+  const words = findWords(dialogue.wordIds)
 
   function toggleDialogue() {
     state.toggleSaved({ type: 'dialogue', itemId: dialogueId, animeId, episodeId })

@@ -10,7 +10,7 @@ import { completeOnboarding, selectCharacter, type OnboardingInput, type Onboard
 import { syncPeriods } from '@/domain/periods'
 import { changePlan, type ChangePlanResult } from '@/domain/plan'
 import { completeReview, type ReviewReward } from '@/domain/review'
-import { toggleSaved, type SaveInput } from '@/domain/saved'
+import { toggleSaved, writeMemo, type SaveInput } from '@/domain/saved'
 import { completeSession, startSession, type CompleteResult, type StartInput, type StartResult } from '@/domain/session'
 import { createInitialState, type PlanId, type RootState } from '@/domain/state'
 import { preparedState, type PreparedId } from '@/data/prepared'
@@ -28,6 +28,7 @@ type Actions = {
   startSession(input: StartInput): StartResult
   completeSession(sessionId: string): CompleteResult
   toggleSaved(input: SaveInput): void
+  writeMemo(episodeId: string, text: string): void
   completeReview(): ReviewReward
   grantAdCredit(): AdResult
   completeChat(exchange: ChatExchange): CompleteChatResult
@@ -50,6 +51,7 @@ function pickRootState(store: RootState): RootState {
     ledger: store.ledger,
     sessions: store.sessions,
     saved: store.saved,
+    memos: store.memos,
     activityDays: store.activityDays,
     chats: store.chats,
     weeklySnapshots: store.weeklySnapshots,
@@ -115,6 +117,11 @@ function createStore(set: SetState, get: GetState): HeroStore {
     toggleSaved(input) {
       const { state, now } = synced()
       set(toggleSaved(state, input, now))
+    },
+
+    writeMemo(episodeId, text) {
+      const { state } = synced()
+      set(writeMemo(state, episodeId, text))
     },
 
     completeReview() {

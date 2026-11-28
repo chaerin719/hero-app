@@ -3,7 +3,7 @@
 // 명세와 다른 곳: 세션 상태는 started → completed 둘뿐(B4). 재생 실패 반환(E04·D03)은 제외(B5).
 
 import { grantAffinity, recordActivityDay, type GrantResult } from './affinity'
-import { requireUser, type ContentType, type RootState, type Wallet } from './state'
+import { requireUser, type ContentType, type LearningSession, type RootState, type Wallet } from './state'
 
 export type StartInput = {
   contentType: ContentType
@@ -39,23 +39,56 @@ function spendToken(wallet: Wallet): Wallet | null {
   return null
 }
 
-// 전체 영상 이용 조건: FREE 최초 체험 1회 · SUPER 하루 1회 · PREMIUM 무제한(06.1). 불가면 null.
-function spendFullQuota(state: RootState): Wallet | null {
+// 전체 영상 이용 상태(03-2 '전체 보기' 문구와 시작 검사가 같이 쓴다).
+// FREE 최초 체험 1회 · SUPER 하루 1회 · PREMIUM 무제한(06.1).
+export type FullAccess =
+  | { kind: 'freeTrial' }
+  | { kind: 'freeTrialUsed' }
+  | { kind: 'superDaily' }
+  | { kind: 'superDailyUsed' }
+  | { kind: 'unlimited' }
+
+export function fullAccessOf(state: RootState): FullAccess {
   const plan = requireUser(state).planId
-  const wallet = state.wallet
   if (plan === 'PREMIUM') {
-    return { ...wallet, fullUsedToday: wallet.fullUsedToday + 1 }
+    return { kind: 'unlimited' }
   }
   if (plan === 'SUPER') {
-    if (wallet.fullUsedToday >= 1) {
-      return null
+    if (state.wallet.fullUsedToday >= 1) {
+      return { kind: 'superDailyUsed' }
     }
-    return { ...wallet, fullUsedToday: wallet.fullUsedToday + 1 }
+    return { kind: 'superDaily' }
   }
-  if (wallet.freeTrialUsed) {
+  if (state.wallet.freeTrialUsed) {
+    return { kind: 'freeTrialUsed' }
+  }
+  return { kind: 'freeTrial' }
+}
+
+// 전체 영상 이용권 1회 소비. 불가면 null.
+function spendFullQuota(state: RootState): Wallet | null {
+  const access = fullAccessOf(state)
+  if (access.kind === 'freeTrialUsed' || access.kind === 'superDailyUsed') {
     return null
   }
-  return { ...wallet, freeTrialUsed: true, fullUsedToday: wallet.fullUsedToday + 1 }
+  const wallet = { ...state.wallet, fullUsedToday: state.wallet.fullUsedToday + 1 }
+  if (access.kind === 'freeTrial') {
+    return { ...wallet, freeTrialUsed: true }
+  }
+  return wallet
+}
+
+// 선택 캐릭터로 시작했지만 완료하지 않은 같은 콘텐츠 세션(이어하기 대상, D03·E05).
+export function unfinishedSession(state: RootState, input: StartInput): LearningSession | undefined {
+  const user = requireUser(state)
+  return state.sessions.find((session) => {
+    return (
+      session.status === 'started' &&
+      session.characterId === user.selectedCharacterId &&
+      session.contentType === input.contentType &&
+      session.contentId === input.contentId
+    )
+  })
 }
 
 // 세션 상태 전이:
@@ -70,14 +103,7 @@ export function startSession(
   newSessionId: string,
 ): { state: RootState; result: StartResult } {
   const user = requireUser(state)
-  const unfinished = state.sessions.find((session) => {
-    return (
-      session.status === 'started' &&
-      session.characterId === user.selectedCharacterId &&
-      session.contentType === input.contentType &&
-      session.contentId === input.contentId
-    )
-  })
+  const unfinished = unfinishedSession(state, input)
   if (unfinished !== undefined) {
     return { state, result: { kind: 'resumed', sessionId: unfinished.id } }
   }
@@ -147,4 +173,16 @@ export function completeSession(
 
 export function findSession(state: RootState, sessionId: string) {
   return state.sessions.find((session) => session.id === sessionId)
+}
+
+// 03-11 '학습 완료' 표시: 이 캐릭터로 완료한 세션이 있는지(E06 완료 이력 유지).
+export function isContentCompleted(state: RootState, characterId: string, contentType: ContentType, contentId: string): boolean {
+  return state.sessions.some((session) => {
+    return (
+      session.status === 'completed' &&
+      session.characterId === characterId &&
+      session.contentType === contentType &&
+      session.contentId === contentId
+    )
+  })
 }
