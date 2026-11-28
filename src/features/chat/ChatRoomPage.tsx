@@ -14,6 +14,7 @@ import { MaskIcon } from '@/components/ui/MaskIcon'
 import { chatNodeAt, startNodeOf } from '@/data/chat'
 import { findCharacter, type Character } from '@/data/content'
 import { chatAccess, chatGate } from '@/domain/chat'
+import { recentChatHistory } from '@/domain/chatApi'
 import type { ChatOption } from '@/domain/chatScript'
 import type { ChatMessage } from '@/domain/state'
 import { kstDateKey } from '@/domain/time'
@@ -128,7 +129,7 @@ export function ChatRoomPage() {
     setPanel({ kind: 'closed' })
     setText('')
     try {
-      const response = await chatResponder.respond({ characterId, nodeId: node.id, text: input })
+      const response = await chatResponder.respond({ characterId, nodeId: node.id, text: input, history: recentChatHistory(greeting.japanese, messages) })
       const result = completeChat({ requestId, characterId, nextNodeId: response.nextNodeId, userMessage: response.userMessage, reply: response.reply })
       const after = chatGate(useHeroStore.getState())
       if (result.kind === 'noCredit' && after.kind !== 'open') {

@@ -1,13 +1,14 @@
 /// <reference types="vitest/config" />
-// Vite 설정: React, Tailwind, @/ 경로 별칭, Vitest(domain 단위 시험).
-// 기준: design/architecture-decisions.md A1·F3.
+// Vite 설정: React, Tailwind, 채팅 LLM 미들웨어 /api/chat(dev·preview), @/ 경로 별칭, Vitest(domain 단위 시험).
+// 기준: design/architecture-decisions.md A1·E2·F3.
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
+import { chatApiPlugin } from './server/chatApi.ts'
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), chatApiPlugin()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

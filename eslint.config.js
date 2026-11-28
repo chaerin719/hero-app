@@ -50,6 +50,21 @@ export default tseslint.config(
     ...forbid(['@/app/*', '@/features/*', '@/lib/*', '@/data/*'], '공통 UI는 화면·저장소를 모른다.'),
   },
   {
+    // Vite 서버 미들웨어(Node). '@/' 별칭이 없는 Node 쪽이라 src의 domain·data만 상대 경로로 불러온다.
+    files: ['server/**'],
+    languageOptions: { globals: globals.node },
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            { group: ['../src/app/*', '../src/features/*', '../src/lib/*', '../src/components/*'], message: 'server는 src의 domain·data만 import한다.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     files: ['src/features/**'],
     ...forbid(['@/app/*', '@/features/*'], "features 사이 import 금지. 같은 기능 안에서는 './'를 쓴다."),
   },
