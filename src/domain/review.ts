@@ -1,7 +1,8 @@
-// 오늘의 복습 완료 보상: 하루 최초 완료 +30°, 고정 미션 '오늘의 복습' +30°.
+// 오늘의 복습 완료 보상: 하루 최초 완료 +30°, 고정 미션 '오늘의 복습' +30°(미션 지급은 domain/mission).
 // 기준: 명세 03-4(04-6), 05.1(유일 키 userId + KST date), 05.3, QA Q14, D05.
 
 import { grantAffinity, recordActivityDay } from './affinity'
+import { advanceMissions } from './mission'
 import { requireUser, type RootState } from './state'
 import { kstDateKey } from './time'
 
@@ -18,11 +19,12 @@ export function completeReview(state: RootState, nowMs: number): { state: RootSt
     { key: `review:${user.id}:${dateKey}`, kind: 'REVIEW', characterId: user.selectedCharacterId, amount: 30 },
     nowMs,
   )
-  const mission = grantAffinity(
-    review.state,
-    { key: `mission:${user.id}:${dateKey}:review`, kind: 'MISSION', characterId: user.selectedCharacterId, amount: 30 },
-    nowMs,
-  )
+  // 같은 날 재완료는 미션이 이미 달성이라 진행·지급이 없다.
+  const mission = advanceMissions(review.state, 'REVIEW', user.selectedCharacterId, nowMs)
+  let missionAmount = 0
+  for (const reward of mission.result) {
+    missionAmount += reward.amount
+  }
   const next = recordActivityDay(mission.state, nowMs)
-  return { state: next, result: { review: review.result.amount, mission: mission.result.amount } }
+  return { state: next, result: { review: review.result.amount, mission: missionAmount } }
 }

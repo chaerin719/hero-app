@@ -8,8 +8,10 @@ export const MAX_LEVEL = LEVEL_THRESHOLDS.length - 1
 
 export type BackgroundId = 'shrine' | 'cafe' | 'restaurant' | 'banquet'
 
+export type BackgroundUnlock = { minLevel: number; background: BackgroundId }
+
 // 높은 레벨부터 검사한다.
-const BACKGROUND_BY_MIN_LEVEL: { minLevel: number; background: BackgroundId }[] = [
+const BACKGROUND_BY_MIN_LEVEL: BackgroundUnlock[] = [
   { minLevel: 10, background: 'banquet' },
   { minLevel: 5, background: 'restaurant' },
   { minLevel: 3, background: 'cafe' },
@@ -50,4 +52,24 @@ export function backgroundOf(level: number): BackgroundId {
     }
   }
   return 'shrine'
+}
+
+// 그 레벨이 되는 누적 기준(02-3 '누적 호감도 300° 달성').
+export function levelThreshold(level: number): number {
+  const threshold = LEVEL_THRESHOLDS[level]
+  if (threshold === undefined) {
+    throw new Error(`없는 레벨: ${level}`)
+  }
+  return threshold
+}
+
+// 지금 레벨보다 높은 첫 새 배경(02-3 'Lv.3에서 새 배경 해금'). 모두 열었으면 null.
+export function nextBackgroundUnlock(level: number): BackgroundUnlock | null {
+  let next: BackgroundUnlock | null = null
+  for (const entry of BACKGROUND_BY_MIN_LEVEL) {
+    if (entry.minLevel > level) {
+      next = entry
+    }
+  }
+  return next
 }

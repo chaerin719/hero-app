@@ -131,6 +131,14 @@ export const BACKGROUND_IMAGES: Record<BackgroundId, string | null> = {
   banquet: null,
 }
 
+// 배경 이름: 홈 배경 대체 글(02-1)과 레벨업 해금 안내(02-3)가 같이 쓴다.
+export const BACKGROUND_NAMES: Record<BackgroundId, string> = {
+  shrine: '신사',
+  cafe: '카페',
+  restaurant: '레스토랑',
+  banquet: '연회장',
+}
+
 export const CHARACTERS: Character[] = [
   {
     id: 'gojo_satoru',

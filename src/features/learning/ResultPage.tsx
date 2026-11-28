@@ -2,6 +2,7 @@
 // 기준: 명세 03.3 03-10(완료 이벤트 idempotent, 진급 시 02-3은 홈에서), 05.2 레벨 표, Figma node 35-3772
 // (body 위 96px·아래 54px·좌우 30px, 완료 원 104px, 보상 카드, 진행 막대 10px, 아래 버튼 2개).
 // 진행 막대: 레벨이 오르면 Figma처럼 가득 채우고 'Lv.1 → Lv.2 달성', 아니면 다음 레벨까지 비율과 남은 호감도.
+// Figma와 다른 곳: 이 완료로 데일리 미션을 달성하면 보상 카드에 '데일리 미션 달성 +30°' 한 줄(누적 전 → 후에 미션 보상이 들어가므로).
 
 import type { CSSProperties } from 'react'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router'
@@ -15,12 +16,12 @@ import { PATHS } from '@/lib/paths'
 import { useHeroStore } from '@/lib/store'
 import type { ResultState } from './SessionPage'
 
-function rewardOf(state: unknown): number {
-  if (typeof state === 'object' && state !== null && 'rewardAmount' in state) {
-    const amount = (state as ResultState).rewardAmount
-    return amount
+// 새로고침 등으로 이동 상태가 없으면 0으로 본다(완료는 이미 저장됨).
+function resultOf(state: unknown): ResultState {
+  if (typeof state === 'object' && state !== null && 'rewardAmount' in state && 'missionAmount' in state) {
+    return state as ResultState
   }
-  return 0
+  return { rewardAmount: 0, missionAmount: 0 }
 }
 
 export function ResultPage() {
@@ -33,9 +34,9 @@ export function ResultPage() {
   if (session === undefined) {
     return <Navigate to={PATHS.learn} replace />
   }
-  const reward = rewardOf(location.state)
+  const { rewardAmount: reward, missionAmount } = resultOf(location.state)
   const after = totalAffinity(ledger, session.characterId)
-  const before = after - reward
+  const before = after - reward - missionAmount
 
   function nextLearning() {
     navigate(PATHS.learn)
@@ -61,6 +62,7 @@ export function ResultPage() {
           <p className="text-[15px] font-medium text-text-secondary">획득 호감도</p>
           <p className="text-[54px] font-bold text-text-brand">+{reward}°</p>
           <p className="text-[15px] font-medium whitespace-pre-wrap text-text-secondary">{`누적 호감도  ${before.toLocaleString()}° → ${after.toLocaleString()}°`}</p>
+          {missionAmount > 0 && <p className="text-[15px] font-bold text-text-accent">데일리 미션 달성 +{missionAmount}°</p>}
           {reward === 0 && <p className="text-body-m text-text-tertiary">이미 완료한 학습이라 기본 보상은 없어요.</p>}
         </div>
         <LevelProgress before={before} after={after} />

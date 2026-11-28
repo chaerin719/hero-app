@@ -60,6 +60,7 @@ function pickRootState(store: RootState): RootState {
     settings: store.settings,
     clock: store.clock,
     periods: store.periods,
+    missions: store.missions,
   }
 }
 

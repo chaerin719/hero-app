@@ -3,6 +3,7 @@
 // 놓친 날짜만큼 누적 지급하지 않는다: 경계를 몇 번 넘었든 현재 날짜 기준으로 한 번만 재설정한다(07.1).
 
 import { weeklyAffinity } from './affinity'
+import { ensureTodayMissions } from './mission'
 import { DAILY_FREE_TOKENS, SUPER_DAILY_CHATS, type RootState, type WeeklySnapshot } from './state'
 import { kstDateKey, kstWeekKey } from './time'
 
@@ -19,7 +20,6 @@ function resetDaily(state: RootState): RootState {
       adsCompletedToday: 0,
       fullUsedToday: 0,
     },
-    // TODO(5-3): 데일리 미션 새로 생성(발표용 고정 목록).
   }
 }
 
@@ -73,20 +73,21 @@ function closeWeek(state: RootState, weekKey: string, dummy: DummyWeeklyScores):
 // | 같은 날짜      | 동기화           | 그대로                                         |
 // | 이전 날짜      | 동기화           | 일일 재설정, 날짜 갱신                         |
 // | 이전 주차      | 동기화           | 일일 재설정 + 지난 주 마감(스냅샷·결과 대기)   |
+// 어느 경우든 끝에 오늘 미션 목록을 맞춘다(05.3). 이미 오늘 목록이면 같은 객체를 돌려줘 저장이 일어나지 않는다.
 export function syncPeriods(state: RootState, nowMs: number, dummy: DummyWeeklyScores): RootState {
   const dateKey = kstDateKey(nowMs)
   const weekKey = kstWeekKey(nowMs)
   const previous = state.periods
   if (previous === null) {
-    return { ...state, periods: { dateKey, weekKey } }
+    return ensureTodayMissions({ ...state, periods: { dateKey, weekKey } }, dateKey)
   }
   if (previous.dateKey === dateKey) {
-    return state
+    return ensureTodayMissions(state, dateKey)
   }
 
   let next = resetDaily(state)
   if (previous.weekKey !== weekKey && state.user !== null) {
     next = closeWeek(next, previous.weekKey, dummy)
   }
-  return { ...next, periods: { dateKey, weekKey } }
+  return ensureTodayMissions({ ...next, periods: { dateKey, weekKey } }, dateKey)
 }

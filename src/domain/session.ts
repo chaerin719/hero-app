@@ -3,6 +3,7 @@
 // 명세와 다른 곳: 세션 상태는 started → completed 둘뿐(B4). 재생 실패 반환(E04·D03)은 제외(B5).
 
 import { grantAffinity, recordActivityDay, type GrantResult } from './affinity'
+import { advanceMissions, type MissionReward } from './mission'
 import { requireUser, type ContentType, type LearningSession, type RootState, type Wallet } from './state'
 
 export type StartInput = {
@@ -16,7 +17,8 @@ export type StartResult =
   | { kind: 'insufficientTokens'; owned: number; required: 1 }
   | { kind: 'fullLimit' }
 
-export type CompleteResult = { kind: 'completed'; grant: GrantResult } | { kind: 'notFound' }
+// missions = 이 완료로 새로 달성한 데일리 미션 보상(05.3 자동 지급).
+export type CompleteResult = { kind: 'completed'; grant: GrantResult; missions: MissionReward[] } | { kind: 'notFound' }
 
 const CONTENT_REWARD: Record<ContentType, number> = {
   FULL: 50,
@@ -137,9 +139,10 @@ export function startSession(
 
 // 세션 상태 전이:
 // | 지금 상태 | 사건 | 다음 상태                                        |
-// | started   | 완료 | completed (최초 보상, 학습일 기록)                |
-// | completed | 완료 | completed 그대로 (보상 키 중복 → 0°, 이전 결과)  |
-// 보상 키 = 캐릭터 + 콘텐츠 + 유형(05.1, D04). 세션 시작 때 고정한 캐릭터에 귀속(D06).
+// | started   | 완료 | completed (최초 보상, 미션 진행·지급, 학습일 기록) |
+// | completed | 완료 | completed 그대로 (보상 키 중복 → 0°, 미션 진행 없음) |
+// 보상 키 = 캐릭터 + 콘텐츠 + 유형(05.1, D04). 기본 보상·미션 보상 모두 세션 시작 때 고정한 캐릭터에 귀속(D06·D10).
+// 기본 보상·미션·레벨업·학습일을 한 번에 계산한다(명세 09.3 completeLesson 한 커밋).
 export function completeSession(
   state: RootState,
   sessionId: string,
@@ -166,9 +169,15 @@ export function completeSession(
     },
     nowMs,
   )
-  // TODO(5-3): 데일리 미션 진행도 반영과 미션 보상 지급을 같은 커밋에서 처리.
-  const next = recordActivityDay(granted.state, nowMs)
-  return { state: next, result: { kind: 'completed', grant: granted.result } }
+  let missionState = granted.state
+  let missions: MissionReward[] = []
+  if (session.status === 'started') {
+    const advanced = advanceMissions(granted.state, session.contentType, session.characterId, nowMs)
+    missionState = advanced.state
+    missions = advanced.result
+  }
+  const next = recordActivityDay(missionState, nowMs)
+  return { state: next, result: { kind: 'completed', grant: granted.result, missions } }
 }
 
 export function findSession(state: RootState, sessionId: string) {

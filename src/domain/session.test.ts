@@ -2,9 +2,21 @@
 import { describe, expect, it } from 'vitest'
 import { onboardedFixture } from './fixtures'
 import { totalAffinity } from './affinity'
+import type { RootState } from './state'
 import { completeSession, fullAccessOf, isContentCompleted, ownedTokens, startSession } from './session'
 
 const NOW = Date.parse('2026-11-25T03:00:00Z')
+
+// 콘텐츠 기본 보상만 더한다(미션 보상은 mission.test.ts에서 본다).
+function contentAffinity(state: RootState): number {
+  let sum = 0
+  for (const grant of state.ledger) {
+    if (grant.kind !== 'MISSION') {
+      sum += grant.amount
+    }
+  }
+  return sum
+}
 
 describe('학습 세션', () => {
   it('클립 시작은 토큰 1개를 쓴다', () => {
@@ -49,8 +61,8 @@ describe('학습 세션', () => {
     const started = startSession(onboardedFixture(), { contentType: 'CLIP', contentId: 'c1' }, NOW, 's1').state
     const first = completeSession(started, 's1', NOW)
     const again = completeSession(first.state, 's1', NOW)
-    expect(first.result).toEqual({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
-    expect(again.result).toEqual({ kind: 'completed', grant: { kind: 'duplicate', amount: 0 } })
+    expect(first.result).toMatchObject({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
+    expect(again.result).toMatchObject({ kind: 'completed', grant: { kind: 'duplicate', amount: 0 } })
   })
 })
 
@@ -66,7 +78,7 @@ describe('명대사 학습', () => {
   it('완료하면 선택 캐릭터에 +10°를 명대사 유일 키로 지급한다', () => {
     const started = startSession(onboardedFixture(), { contentType: 'SCRIPT', contentId: 'q1' }, NOW, 's1').state
     const { state, result } = completeSession(started, 's1', NOW)
-    expect(result).toEqual({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
+    expect(result).toMatchObject({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
     expect(totalAffinity(state.ledger, 'gojo_satoru')).toBe(10)
     expect(state.ledger.map((grant) => grant.key)).toEqual(['content:SCRIPT:gojo_satoru:q1'])
   })
@@ -90,15 +102,15 @@ describe('명대사 학습', () => {
     const redone = completeSession(again.state, 's2', NOW)
     expect(again.result).toEqual({ kind: 'started', sessionId: 's2' })
     expect(ownedTokens(again.state.wallet)).toBe(1)
-    expect(redone.result).toEqual({ kind: 'completed', grant: { kind: 'duplicate', amount: 0 } })
-    expect(totalAffinity(redone.state.ledger, 'gojo_satoru')).toBe(10)
+    expect(redone.result).toMatchObject({ kind: 'completed', grant: { kind: 'duplicate', amount: 0 } })
+    expect(contentAffinity(redone.state)).toBe(10)
   })
 
   it('다른 명대사는 각각 +10°', () => {
     const one = startSession(onboardedFixture(), { contentType: 'SCRIPT', contentId: 'q1' }, NOW, 's1').state
     const two = startSession(completeSession(one, 's1', NOW).state, { contentType: 'SCRIPT', contentId: 'q2' }, NOW, 's2').state
     const { state } = completeSession(two, 's2', NOW)
-    expect(totalAffinity(state.ledger, 'gojo_satoru')).toBe(20)
+    expect(contentAffinity(state)).toBe(20)
     expect(ownedTokens(state.wallet)).toBe(1)
   })
 
@@ -107,7 +119,7 @@ describe('명대사 학습', () => {
     const scriptDone = completeSession(script, 's1', NOW).state
     const clip = startSession(scriptDone, { contentType: 'CLIP', contentId: 'x' }, NOW, 's2').state
     const { result } = completeSession(clip, 's2', NOW)
-    expect(result).toEqual({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
+    expect(result).toMatchObject({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
   })
 
   it('보상은 시작할 때의 캐릭터에 귀속된다', () => {
@@ -147,7 +159,7 @@ describe('전체 영상', () => {
   it('완료하면 +50°를 전체 영상 유일 키로 지급한다', () => {
     const started = startSession(onboardedFixture(), { contentType: 'FULL', contentId: 'e1' }, NOW, 's1').state
     const { state, result } = completeSession(started, 's1', NOW)
-    expect(result).toEqual({ kind: 'completed', grant: { kind: 'granted', amount: 50 } })
+    expect(result).toMatchObject({ kind: 'completed', grant: { kind: 'granted', amount: 50 } })
     expect(state.ledger.map((grant) => grant.key)).toEqual(['content:FULL:gojo_satoru:e1'])
   })
 
@@ -190,8 +202,8 @@ describe('클립', () => {
     const started = startSession(onboardedFixture(), { contentType: 'CLIP', contentId: 'c1' }, NOW, 's1')
     const { state, result } = completeSession(started.state, 's1', NOW)
     expect(ownedTokens(started.state.wallet)).toBe(2)
-    expect(result).toEqual({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
-    expect(state.ledger.map((grant) => grant.key)).toEqual(['content:CLIP:gojo_satoru:c1'])
+    expect(result).toMatchObject({ kind: 'completed', grant: { kind: 'granted', amount: 10 } })
+    expect(state.ledger.map((grant) => grant.key)).toEqual(['content:CLIP:gojo_satoru:c1', 'mission:user-test:2026-11-25:clip_1'])
   })
 
   it('클립을 시작해도 전체 영상 무료 체험은 남는다', () => {

@@ -20,6 +20,6 @@ describe('호감도 지급', () => {
     const script = { key: 's', kind: 'SCRIPT' as const, characterId: 'gojo_satoru', amount: 10 }
     const state = grantAffinity(onboardedFixture(), prepared, NOW).state
     const next = grantAffinity({ ...state, levelUp: { kind: 'none' } }, script, NOW).state
-    expect(next.levelUp).toEqual({ kind: 'pending', characterId: 'gojo_satoru', level: 3 })
+    expect(next.levelUp).toEqual({ kind: 'pending', characterId: 'gojo_satoru', fromLevel: 2, level: 3 })
   })
 })

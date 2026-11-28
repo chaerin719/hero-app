@@ -51,7 +51,8 @@ export function dailyAffinity(ledger: AffinityGrant[], characterId: string, date
 // 레벨 상태 전이:
 // | 지금 상태 | 사건                      | 다음 상태                         |
 // | 아무 상태 | 지급 후 레벨이 그대로     | 그대로                            |
-// | 아무 상태 | 지급 후 레벨이 올라감     | pending(최종 레벨) — 다단계도 하나 |
+// | none      | 지급 후 레벨이 올라감     | pending(출발 = 지급 전 레벨, 최종 레벨) |
+// | pending   | 지급 후 레벨이 올라감     | pending(출발 유지, 최종 레벨) — 다단계도 팝업 하나(E11) |
 export function grantAffinity(
   state: RootState,
   input: GrantInput,
@@ -78,7 +79,11 @@ export function grantAffinity(
 
   let levelUp = state.levelUp
   if (after > before) {
-    levelUp = { kind: 'pending', characterId: input.characterId, level: after }
+    let fromLevel = before
+    if (state.levelUp.kind === 'pending' && state.levelUp.characterId === input.characterId) {
+      fromLevel = state.levelUp.fromLevel
+    }
+    levelUp = { kind: 'pending', characterId: input.characterId, fromLevel, level: after }
   }
 
   return {

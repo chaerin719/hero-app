@@ -76,6 +76,9 @@
   --color-scrim-player-bottom: #05081a8c;
   --color-player-track: #ffffff66;
 
+  /* 홈 팝업 원값: 02-2 데일리 미션 딤(35:4234). */
+  --color-dim-deep: #05081a99;
+
   --shadow-card: 0 8px 24px 0 #00000059;
   --shadow-select: 0 4px 4px 0 #1668d985;
   --shadow-dialogue: 0 6px 9px #0a142e29;

@@ -9,7 +9,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { FallbackImage } from '@/components/ui/FallbackImage'
-import { BACKGROUND_IMAGES, findCharacter } from '@/data/content'
+import { BACKGROUND_IMAGES, BACKGROUND_NAMES, findCharacter } from '@/data/content'
 import type { BackgroundId } from '@/domain/level'
 import { DAY_MS, kstWeekKey } from '@/domain/time'
 import { PATHS } from '@/lib/paths'
@@ -26,13 +26,6 @@ const BACKGROUND_FALLBACK_CLASS: Record<BackgroundId, string> = {
   cafe: 'from-amber-200 via-orange-300 to-amber-800',
   restaurant: 'from-red-300 via-rose-500 to-stone-800',
   banquet: 'from-yellow-200 via-amber-400 to-purple-900',
-}
-
-const BACKGROUND_NAME: Record<BackgroundId, string> = {
-  shrine: '신사',
-  cafe: '카페',
-  restaurant: '레스토랑',
-  banquet: '연회장',
 }
 
 const SCREEN_BY_BACKGROUND: Record<BackgroundId, string> = {
@@ -89,7 +82,7 @@ export function HomePage() {
 
   return (
     <div className="flex h-full flex-col" data-screen={SCREEN_BY_BACKGROUND[background]} data-background={background}>
-      <div className="absolute inset-0" role="img" aria-label={`${BACKGROUND_NAME[background]} 배경`}>
+      <div className="absolute inset-0" role="img" aria-label={`${BACKGROUND_NAMES[background]} 배경`}>
         <FallbackImage src={BACKGROUND_IMAGES[background]} alt="" className="absolute inset-0 size-full object-cover" fallback={backgroundFallback} />
       </div>
       <FallbackImage
@@ -160,7 +153,7 @@ export function HomePage() {
 
       {showWinner && latestSnapshot !== undefined && <WinnerLoadingModal snapshot={latestSnapshot} onDone={finishWinner} />}
       {showLevelUp && <LevelUpModal />}
-      {overlay.kind === 'mission' && <DailyMissionModal todayAffinity={status.today} onClose={closeOverlay} />}
+      {overlay.kind === 'mission' && <DailyMissionModal onClose={closeOverlay} />}
     </div>
   )
 }

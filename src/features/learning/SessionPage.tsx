@@ -10,8 +10,10 @@ import { useHeroStore } from '@/lib/store'
 import { ScriptDetail } from './ScriptDetail'
 import { VideoSession } from './VideoSession'
 
+// rewardAmount = 콘텐츠 기본 보상, missionAmount = 이 완료로 달성한 데일리 미션 보상 합(05.3).
 export type ResultState = {
   rewardAmount: number
+  missionAmount: number
 }
 
 export function SessionPage() {
@@ -26,8 +28,15 @@ export function SessionPage() {
 
   function complete() {
     const result = completeSession(sessionId)
-    const rewardAmount = result.kind === 'completed' ? result.grant.amount : 0
-    const state: ResultState = { rewardAmount }
+    let rewardAmount = 0
+    let missionAmount = 0
+    if (result.kind === 'completed') {
+      rewardAmount = result.grant.amount
+      for (const mission of result.missions) {
+        missionAmount += mission.amount
+      }
+    }
+    const state: ResultState = { rewardAmount, missionAmount }
     navigate(resultPath(sessionId), { replace: true, state })
   }
 

@@ -84,7 +84,27 @@ export type WeeklySnapshot = {
 
 export type WeeklyResult = { kind: 'none' } | { kind: 'pending'; weekKey: string }
 
-export type LevelUp = { kind: 'none' } | { kind: 'pending'; characterId: string; level: number }
+// fromLevel = 팝업을 확인하기 전 마지막으로 본 레벨. 그사이 새로 열린 배경을 02-3에 알린다(E11).
+export type LevelUp = { kind: 'none' } | { kind: 'pending'; characterId: string; fromLevel: number; level: number }
+
+export type MissionId = 'clip_1' | 'script_2' | 'review'
+
+// 미션 진행도를 올리는 완료 이벤트. 학습 유형은 세션 완료, REVIEW는 오늘의 복습 목록 전체 완료.
+export type MissionEvent = ContentType | 'REVIEW'
+
+// 달성 = progress가 target에 닿음. 진행도는 target에서 멈춘다(05.3 상한).
+export type Mission = {
+  id: MissionId
+  event: MissionEvent
+  target: number
+  progress: number
+}
+
+// 하루치 미션 목록. dateKey가 오늘이 아니면 새 목록으로 바꾼다(05.3 자정 생성).
+export type DailyMissions = {
+  dateKey: string
+  items: Mission[]
+}
 
 // 시계 설정. 'frozen'은 준비 상태 D(일요일 23:58)에서 첫 사용자 입력 전까지 멈춘 시계(D3).
 export type ClockSetting =
@@ -119,7 +139,7 @@ export type RootState = {
   settings: Settings
   clock: ClockSetting
   periods: Periods | null
-  // TODO(5-3): 데일리 미션(Mission[]) — 발표용 고정 목록.
+  missions: DailyMissions | null
   // TODO(5-4): 오늘의 복습 스냅샷(ReviewRun) — 진행 복원.
 }
 
@@ -156,6 +176,7 @@ export function createInitialState(): RootState {
     },
     clock: { kind: 'real' },
     periods: null,
+    missions: null,
   }
 }
 
