@@ -79,6 +79,11 @@
   /* 홈 팝업 원값: 02-2 데일리 미션 딤(35:4234). */
   --color-dim-deep: #05081a99;
 
+  /* 복습 화면 원값: 04-1 오늘의 복습 카드(9:2359), 04-5 장면 스크림(9:2525). */
+  --color-review-card-from: #1668d9;
+  --color-review-card-to: #6d3fd1;
+  --color-scrim-review-scene: #05081a99;
+
   --shadow-card: 0 8px 24px 0 #00000059;
   --shadow-select: 0 4px 4px 0 #1668d985;
   --shadow-dialogue: 0 6px 9px #0a142e29;

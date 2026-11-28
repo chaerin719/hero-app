@@ -26,6 +26,12 @@ export function kstDateKey(ms: number): string {
   return kstIso(ms).slice(0, 10)
 }
 
+// 'YYYY-MM-DD' 날짜 키를 days일 옮긴다(연속 학습의 어제 계산).
+export function shiftDateKey(dateKey: string, days: number): string {
+  const ms = Date.parse(`${dateKey}T00:00:00Z`) + days * DAY_MS
+  return new Date(ms).toISOString().slice(0, 10)
+}
+
 export function kstMonthKey(ms: number): string {
   return kstIso(ms).slice(0, 7)
 }

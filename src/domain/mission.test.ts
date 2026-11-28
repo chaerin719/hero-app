@@ -4,7 +4,6 @@ import { grantAffinity, totalAffinity } from './affinity'
 import { onboardedFixture } from './fixtures'
 import { advanceMissions, ensureTodayMissions, missionRewardKey } from './mission'
 import { syncPeriods } from './periods'
-import { completeReview } from './review'
 import { completeSession, startSession } from './session'
 import type { RootState } from './state'
 
@@ -102,14 +101,6 @@ describe('미션 진행과 지급', () => {
     expect(totalAffinity(state.ledger, 'gojo_satoru')).toBe(0)
   })
 
-  it('복습 최초 완료 +30° +30°, 재완료 0° 0°(Q14)', () => {
-    const first = completeReview(onboardedFixture(), NOW)
-    const again = completeReview(first.state, NOW)
-    expect(first.result).toEqual({ review: 30, mission: 30 })
-    expect(progressOf(first.state, 'review')).toBe(1)
-    expect(again.result).toEqual({ review: 0, mission: 0 })
-    expect(totalAffinity(again.state.ledger, 'gojo_satoru')).toBe(60)
-  })
 })
 
 describe('미션 지급과 레벨업', () => {

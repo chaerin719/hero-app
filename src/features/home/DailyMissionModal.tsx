@@ -33,7 +33,7 @@ export function DailyMissionModal({ onClose }: Props) {
   const now = useNow()
   const state = useHeroStore()
   const missions = todayMissions(state, now).items
-  const reviewCount = todayReviewCount(state)
+  const reviewCount = todayReviewCount(state, now)
   let achievedCount = 0
   for (const mission of missions) {
     if (isMissionAchieved(mission)) {

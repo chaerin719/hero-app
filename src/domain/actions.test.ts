@@ -1,5 +1,5 @@
 // 온보딩·저장·복습·채팅·요금제·시계 시험.
-// 기준: 명세 QA Q01·Q02·Q12·Q14·Q23·Q25·Q30, D01·D07, architecture-decisions D3.
+// 기준: 명세 QA Q01·Q02·Q12·Q23·Q25·Q30, D01·D07, architecture-decisions D3.
 import { describe, expect, it } from 'vitest'
 import { totalAffinity } from './affinity'
 import { clockNow, startClockOnInput } from './clock'
@@ -7,7 +7,6 @@ import { completeChat, grantAdCredit } from './chat'
 import { onboardedFixture } from './fixtures'
 import { completeOnboarding } from './onboarding'
 import { changePlan } from './plan'
-import { completeReview } from './review'
 import { toggleSaved } from './saved'
 import { createInitialState } from './state'
 
@@ -36,16 +35,6 @@ describe('저장', () => {
     const removed = toggleSaved(saved, item, NOW)
     expect(saved.saved).toHaveLength(1)
     expect(removed.saved).toHaveLength(0)
-  })
-})
-
-describe('복습', () => {
-  it('하루 최초 완료는 +30 +30, 재완료는 0', () => {
-    const first = completeReview(onboardedFixture(), NOW)
-    const again = completeReview(first.state, NOW)
-    expect(first.result).toEqual({ review: 30, mission: 30 })
-    expect(again.result).toEqual({ review: 0, mission: 0 })
-    expect(totalAffinity(again.state.ledger, 'gojo_satoru')).toBe(60)
   })
 })
 

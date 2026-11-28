@@ -130,7 +130,7 @@ export function HomePage() {
         <p className="flex items-center gap-[6px] rounded-[20px] border border-glass-chip-border bg-glass-chip px-sm py-[6px] leading-normal">
           <img src="/assets/icon/calendar.svg" alt="" width={18} height={18} />
           <span className="text-[13px] font-medium text-text-secondary">연속 학습</span>
-          <span className="text-[14px] font-bold text-text-brand">{streakDays(state)}일</span>
+          <span className="text-[14px] font-bold text-text-brand">{streakDays(state, now)}일</span>
         </p>
       </div>
 

@@ -91,12 +91,3 @@ export function grantAffinity(
     result: { kind: 'granted', amount: input.amount },
   }
 }
-
-// 오늘 정식 학습(학습 완료·복습 완료)을 한 날로 기록한다. 연속 학습 계산(5-4)이 이 집합을 쓴다.
-export function recordActivityDay(state: RootState, nowMs: number): RootState {
-  const dateKey = kstDateKey(nowMs)
-  if (state.activityDays.includes(dateKey)) {
-    return state
-  }
-  return { ...state, activityDays: [...state.activityDays, dateKey] }
-}

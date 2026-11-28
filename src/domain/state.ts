@@ -106,6 +106,19 @@ export type DailyMissions = {
   items: Mission[]
 }
 
+export type ReviewRunStatus = 'inProgress' | 'completed'
+
+// 오늘의 복습 스냅샷(명세 09.2 ReviewRun). 날짜 최초 진입 때 대상을 고정하고 진행을 저장해 도중 종료 뒤 복원한다(D05).
+// items는 저장 항목의 사본이라 저장을 해제해도 그날 목록에 남는다. characterId = 보상 귀속 캐릭터(D06).
+// 명세의 rewardEventId는 두지 않는다: 보상 중복은 원장 유일 키(review:userId:date)가 막는다.
+export type ReviewRun = {
+  dateKey: string
+  characterId: string
+  items: SavedItem[]
+  completedKeys: string[]
+  status: ReviewRunStatus
+}
+
 // 시계 설정. 'frozen'은 준비 상태 D(일요일 23:58)에서 첫 사용자 입력 전까지 멈춘 시계(D3).
 export type ClockSetting =
   | { kind: 'real' }
@@ -140,7 +153,7 @@ export type RootState = {
   clock: ClockSetting
   periods: Periods | null
   missions: DailyMissions | null
-  // TODO(5-4): 오늘의 복습 스냅샷(ReviewRun) — 진행 복원.
+  reviewRun: ReviewRun | null
 }
 
 export const DAILY_FREE_TOKENS = 3
@@ -177,6 +190,7 @@ export function createInitialState(): RootState {
     clock: { kind: 'real' },
     periods: null,
     missions: null,
+    reviewRun: null,
   }
 }
 

@@ -2,8 +2,9 @@
 // 기준: 명세 06.1 요금제, 06.2 학습 시작 트랜잭션, 05.1 콘텐츠 보상, architecture-decisions B4·B5.
 // 명세와 다른 곳: 세션 상태는 started → completed 둘뿐(B4). 재생 실패 반환(E04·D03)은 제외(B5).
 
-import { grantAffinity, recordActivityDay, type GrantResult } from './affinity'
+import { grantAffinity, type GrantResult } from './affinity'
 import { advanceMissions, type MissionReward } from './mission'
+import { recordActivityDay } from './streak'
 import { requireUser, type ContentType, type LearningSession, type RootState, type Wallet } from './state'
 
 export type StartInput = {

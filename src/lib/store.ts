@@ -9,11 +9,12 @@ import { startClockOnInput } from '@/domain/clock'
 import { completeOnboarding, selectCharacter, type OnboardingInput, type OnboardingResult } from '@/domain/onboarding'
 import { syncPeriods } from '@/domain/periods'
 import { changePlan, type ChangePlanResult } from '@/domain/plan'
-import { completeReview, type ReviewReward } from '@/domain/review'
+import { completeReviewItem, openReviewRun, restartReviewRun, type ReviewItemResult } from '@/domain/review'
 import { toggleSaved, writeMemo, type SaveInput } from '@/domain/saved'
 import { completeSession, startSession, type CompleteResult, type StartInput, type StartResult } from '@/domain/session'
 import { createInitialState, type PlanId, type RootState } from '@/domain/state'
 import { preparedState, type PreparedId } from '@/data/prepared'
+import { reviewableItems } from '@/data/savedContent'
 import { dummyWeeklyScores } from '@/data/ranking'
 import { createClock } from '@/lib/clock'
 
@@ -29,7 +30,9 @@ type Actions = {
   completeSession(sessionId: string): CompleteResult
   toggleSaved(input: SaveInput): void
   writeMemo(episodeId: string, text: string): void
-  completeReview(): ReviewReward
+  openTodayReview(): void
+  completeReviewItem(itemKey: string): ReviewItemResult
+  restartTodayReview(): void
   grantAdCredit(): AdResult
   completeChat(exchange: ChatExchange): CompleteChatResult
   changePlan(planId: PlanId): ChangePlanResult
@@ -61,6 +64,7 @@ function pickRootState(store: RootState): RootState {
     clock: store.clock,
     periods: store.periods,
     missions: store.missions,
+    reviewRun: store.reviewRun,
   }
 }
 
@@ -125,11 +129,22 @@ function createStore(set: SetState, get: GetState): HeroStore {
       set(writeMemo(state, episodeId, text))
     },
 
-    completeReview() {
+    // 04-2 진입 때 오늘 대상을 고정한다(D05). 이미 오늘 목록이면 바뀌지 않는다.
+    openTodayReview() {
       const { state, now } = synced()
-      const out = completeReview(state, now)
+      set(openReviewRun(state, reviewableItems(state.saved), now, Math.random))
+    },
+
+    completeReviewItem(itemKey) {
+      const { state, now } = synced()
+      const out = completeReviewItem(state, itemKey, now)
       set(out.state)
       return out.result
+    },
+
+    restartTodayReview() {
+      const { state, now } = synced()
+      set(restartReviewRun(state, now))
     },
 
     grantAdCredit() {

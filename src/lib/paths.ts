@@ -15,6 +15,8 @@ export const PATHS = {
   result: '/learn/result/:sessionId',
   review: '/review',
   reviewToday: '/review/today',
+  reviewTodayPlay: '/review/today/play',
+  reviewPractice: '/review/practice',
   savedAnime: '/review/saved/:animeId',
   savedEpisode: '/review/saved/:animeId/:episodeId',
   ranking: '/ranking',
@@ -41,12 +43,37 @@ export function resultPath(sessionId: string): string {
   return `/learn/result/${sessionId}`
 }
 
-export function savedAnimePath(animeId: string): string {
+// 04-7 보기 방식(회차별/종류별)은 주소에 둔다 — 04-8에서 돌아와도 유지(명세 04-7 '정렬과 필터 상태 유지').
+export function savedAnimePath(animeId: string, view: 'episode' | 'type' = 'episode'): string {
+  if (view === 'type') {
+    return `/review/saved/${animeId}?view=type`
+  }
   return `/review/saved/${animeId}`
 }
 
-export function savedEpisodePath(animeId: string, episodeId: string): string {
-  return `/review/saved/${animeId}/${episodeId}`
+// type = 04-8 종류 필터(전체/단어/대사).
+export function savedEpisodePath(animeId: string, episodeId: string, type: string = 'all'): string {
+  if (type === 'all') {
+    return `/review/saved/${animeId}/${episodeId}`
+  }
+  return `/review/saved/${animeId}/${episodeId}?type=${type}`
+}
+
+// 오늘의 복습 카드(04-3~04-6). itemKey가 있으면 그 항목부터(04-2에서 항목 선택).
+export function reviewTodayPlayPath(itemKey?: string): string {
+  if (itemKey === undefined) {
+    return '/review/today/play'
+  }
+  return `/review/today/play?item=${encodeURIComponent(itemKey)}`
+}
+
+// 저장함 복습(04-7·04-8 아래 버튼). episodeId가 없으면 작품 전체.
+export function reviewPracticePath(animeId: string, episodeId: string | null, type: string): string {
+  const params = new URLSearchParams({ anime: animeId, type })
+  if (episodeId !== null) {
+    params.set('episode', episodeId)
+  }
+  return `/review/practice?${params.toString()}`
 }
 
 export function chatRoomPath(characterId: string): string {

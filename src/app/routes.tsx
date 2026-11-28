@@ -1,7 +1,7 @@
 // 경로 표: 명세 09.4 경로(React Router 문법) ↔ 화면. 모달 화면은 경로 없이 각 화면 안에서 띄운다.
 // 기준: 명세 03장 화면 45개, 09.4, design/plan.md 8절 4-3.
 // 모달·상태 화면 위치: 01-5(닉네임 화면 상태) · 01-6·02-2·02-3(홈) · 02-4~02-6(홈 레벨별 배경) · 03-8·03-9(목록 화면) ·
-// 03-4(영상 화면 탭) · 04-3~04-6(오늘의 복습 상태) · 05-3(AppShell 전역) · 06-3~06-5(채팅방 상태) · 06-6·06-7(채팅 목록).
+// 03-4(영상 화면 탭) · 04-3~04-6(복습 카드 화면 상태 — 오늘의 복습 /review/today/play, 저장함 복습 /review/practice) · 05-3(AppShell 전역) · 06-3~06-5(채팅방 상태) · 06-6·06-7(채팅 목록).
 
 import { createBrowserRouter, Navigate } from 'react-router'
 import { ChatListPage } from '@/features/chat/ChatListPage'
@@ -25,9 +25,11 @@ import { StartPage } from '@/features/onboarding/StartPage'
 import { ContributionPage } from '@/features/ranking/ContributionPage'
 import { RankingPage } from '@/features/ranking/RankingPage'
 import { ReviewHomePage } from '@/features/review/ReviewHomePage'
+import { PracticeReviewPage } from '@/features/review/PracticeReviewPage'
 import { SavedAnimePage } from '@/features/review/SavedAnimePage'
 import { SavedEpisodePage } from '@/features/review/SavedEpisodePage'
 import { TodayReviewPage } from '@/features/review/TodayReviewPage'
+import { TodayReviewPlayPage } from '@/features/review/TodayReviewPlayPage'
 import { PATHS } from '@/lib/paths'
 import { AppShell } from './AppShell'
 import { PreparePage } from './PreparePage'
@@ -50,6 +52,7 @@ export const router = createBrowserRouter([
           { path: PATHS.clips, element: <ClipListPage /> },
           { path: PATHS.script, element: <ScriptListPage /> },
           { path: PATHS.review, element: <ReviewHomePage /> },
+          { path: PATHS.reviewToday, element: <TodayReviewPage /> },
           { path: PATHS.savedAnime, element: <SavedAnimePage /> },
           { path: PATHS.savedEpisode, element: <SavedEpisodePage /> },
           { path: PATHS.ranking, element: <RankingPage /> },
@@ -62,7 +65,8 @@ export const router = createBrowserRouter([
       },
       { path: PATHS.session, element: <SessionPage /> },
       { path: PATHS.result, element: <ResultPage /> },
-      { path: PATHS.reviewToday, element: <TodayReviewPage /> },
+      { path: PATHS.reviewTodayPlay, element: <TodayReviewPlayPage /> },
+      { path: PATHS.reviewPractice, element: <PracticeReviewPage /> },
       { path: PATHS.chat, element: <ChatListPage /> },
       { path: PATHS.chatRoom, element: <ChatRoomPage /> },
       { path: PATHS.pricing, element: <PricingPage /> },
