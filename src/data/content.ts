@@ -31,8 +31,11 @@ export type Character = {
   selectImage: string | null
   spriteImage: string | null
   avatarImage: string | null
-  homeLine: { japanese: string; korean: string }
+  // 홈 대사창(02-1·02-4~02-6). 배경별로 두고, 없는 배경은 이전 해금 배경의 대사를 쓴다(domain/level latestUnlocked).
+  homeLines: Record<BackgroundId, HomeLine | null>
 }
+
+export type HomeLine = { japanese: string; korean: string }
 
 export type Episode = {
   id: string
@@ -124,13 +127,12 @@ export const ANIME: Anime[] = [
   },
 ]
 
-// 홈 레벨별 배경(02-1·02-4~02-6). 파일이 없으면 화면이 색 그라데이션으로 대체한다(02-4 예외).
-// TODO(5-7): 카페·레스토랑·연회장 배경 Figma에서 받기.
+// 홈 레벨별 배경(02-1·02-4~02-6, Figma 35-3136·35-3334·35-3398·35-3462 원본). null이면 이전 해금 배경을 쓴다(02-4 예외).
 export const BACKGROUND_IMAGES: Record<BackgroundId, string | null> = {
   shrine: '/assets/background/shrine.webp',
-  cafe: null,
-  restaurant: null,
-  banquet: null,
+  cafe: '/assets/background/cafe.webp',
+  restaurant: '/assets/background/restaurant.webp',
+  banquet: '/assets/background/banquet.webp',
 }
 
 // 배경 이름: 홈 배경 대체 글(02-1)과 레벨업 해금 안내(02-3)가 같이 쓴다.
@@ -153,7 +155,13 @@ export const CHARACTERS: Character[] = [
     selectImage: '/assets/character/gojo_satoru/select.webp',
     spriteImage: '/assets/character/gojo_satoru/sprite.webp',
     avatarImage: '/assets/character/gojo_satoru/avatar.webp',
-    homeLine: { japanese: '初めて見る顔だね。今日から一緒に勉強してみようか？', korean: '처음 보는 얼굴이네. 오늘부터 같이 공부해 볼까?' },
+    // 대사는 Figma 02-1·02-4·02-5·02-6 그대로.
+    homeLines: {
+      shrine: { japanese: '初めて見る顔だね。今日から一緒に勉強してみようか？', korean: '처음 보는 얼굴이네. 오늘부터 같이 공부해 볼까?' },
+      cafe: { japanese: '今日は少し落ち着いた場所で一緒に勉強してみようか？', korean: '오늘은 좀 여유로운 곳에서 같이 공부해 볼까?' },
+      restaurant: { japanese: 'ずいぶん上達したね！難しい日本語にも挑戦してみよう。', korean: '제법 늘었네! 이제 어려운 일본어도 함께 도전해 보자.' },
+      banquet: { japanese: 'ここまで来るなんて、すごいじゃん！これからも一緒にいよう。', korean: '여기까지 오다니, 대단하잖아! 앞으로도 함께하자.' },
+    },
   },
   {
     id: 'geto_suguru',
@@ -166,7 +174,7 @@ export const CHARACTERS: Character[] = [
     selectImage: '/assets/character/geto_suguru/select.webp',
     spriteImage: null,
     avatarImage: null,
-    homeLine: { japanese: '久しぶりだね。', korean: '오랜만이네.' },
+    homeLines: { shrine: { japanese: '久しぶりだね。', korean: '오랜만이네.' }, cafe: null, restaurant: null, banquet: null },
   },
   {
     id: 'itadori_yuji',
@@ -179,7 +187,7 @@ export const CHARACTERS: Character[] = [
     selectImage: '/assets/character/itadori_yuji/select.webp',
     spriteImage: null,
     avatarImage: null,
-    homeLine: { japanese: 'よろしくな！一緒に頑張ろうぜ。', korean: '잘 부탁해! 같이 힘내자.' },
+    homeLines: { shrine: { japanese: 'よろしくな！一緒に頑張ろうぜ。', korean: '잘 부탁해! 같이 힘내자.' }, cafe: null, restaurant: null, banquet: null },
   },
   {
     id: 'fushiguro_megumi',
@@ -192,7 +200,7 @@ export const CHARACTERS: Character[] = [
     selectImage: '/assets/character/fushiguro_megumi/select.webp',
     spriteImage: null,
     avatarImage: null,
-    homeLine: { japanese: '…始めるぞ。', korean: '…시작한다.' },
+    homeLines: { shrine: { japanese: '…始めるぞ。', korean: '…시작한다.' }, cafe: null, restaurant: null, banquet: null },
   },
   {
     id: 'nanami_kento',
@@ -205,7 +213,7 @@ export const CHARACTERS: Character[] = [
     selectImage: null,
     spriteImage: null,
     avatarImage: null,
-    homeLine: { japanese: '時間内に終わらせましょう。', korean: '시간 안에 끝냅시다.' },
+    homeLines: { shrine: { japanese: '時間内に終わらせましょう。', korean: '시간 안에 끝냅시다.' }, cafe: null, restaurant: null, banquet: null },
   },
   {
     id: 'kugisaki_nobara',
@@ -218,7 +226,7 @@ export const CHARACTERS: Character[] = [
     selectImage: null,
     spriteImage: null,
     avatarImage: null,
-    homeLine: { japanese: 'さっさと始めるわよ！', korean: '얼른 시작하자!' },
+    homeLines: { shrine: { japanese: 'さっさと始めるわよ！', korean: '얼른 시작하자!' }, cafe: null, restaurant: null, banquet: null },
   },
 ]
 

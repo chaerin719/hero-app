@@ -4,13 +4,14 @@
 // 배경·캐릭터는 탭 막대 뒤까지 화면 틀 전체(402×874) 기준으로 놓는다 — 이 파일의 최상위는 위치 기준(relative)을 두지 않아
 // absolute 레이어가 app/AppShell의 화면 틀을 기준으로 잡힌다(Figma와 같은 좌표).
 // 홈 위 팝업 순서: 01-6 우승 로딩(앱 실행당 1회) → 02-3 레벨업 → 02-2 미션(버튼).
-// TODO(5-7): 레벨별 대사, 카페·레스토랑·연회장 배경 파일.
+// 화면 ID는 레벨로 정하고, 그림·대사는 열린 배경 중 있는 가장 높은 것(02-4 예외 '배경 파일 없으면 이전 해금 배경').
+// 파일을 불러오지 못하면 그 배경의 색 그라데이션으로 대체한다.
 
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { FallbackImage } from '@/components/ui/FallbackImage'
 import { BACKGROUND_IMAGES, BACKGROUND_NAMES, findCharacter } from '@/data/content'
-import type { BackgroundId } from '@/domain/level'
+import { latestUnlocked, type BackgroundId } from '@/domain/level'
 import { DAY_MS, kstWeekKey } from '@/domain/time'
 import { PATHS } from '@/lib/paths'
 import { characterStatus, streakDays } from '@/lib/selectors'
@@ -62,10 +63,13 @@ export function HomePage() {
   const showWinner = !winnerDone && hasLastWeekWinner && state.weeklyResult.kind === 'none'
   const showLevelUp = !showWinner && state.levelUp.kind === 'pending'
   const next = status.progress.nextThreshold
-  const gaugeText = next === null ? 'MAX' : `${DEGREE.format(status.affinity)}° / ${DEGREE.format(next)}°`
+  const gaugeText = next === null ? `${DEGREE.format(status.affinity)}° · MAX` : `${DEGREE.format(status.affinity)}° / ${DEGREE.format(next)}°`
   const fillPercent = Math.min(100, status.progress.ratio * 100)
-  const background = status.background
+  const level = status.progress.level
+  const image = latestUnlocked(level, BACKGROUND_IMAGES)
+  const background = image?.background ?? status.background
   const backgroundFallback = <div className={`absolute inset-0 bg-gradient-to-b ${BACKGROUND_FALLBACK_CLASS[background]}`} />
+  const line = latestUnlocked(level, character.homeLines)
 
   function openChat() {
     navigate(PATHS.chat)
@@ -81,9 +85,9 @@ export function HomePage() {
   }
 
   return (
-    <div className="flex h-full flex-col" data-screen={SCREEN_BY_BACKGROUND[background]} data-background={background}>
+    <div className="flex h-full flex-col" data-screen={SCREEN_BY_BACKGROUND[status.background]} data-background={background}>
       <div className="absolute inset-0" role="img" aria-label={`${BACKGROUND_NAMES[background]} 배경`}>
-        <FallbackImage src={BACKGROUND_IMAGES[background]} alt="" className="absolute inset-0 size-full object-cover" fallback={backgroundFallback} />
+        <FallbackImage src={image?.value ?? null} alt="" className="absolute inset-0 size-full object-cover" fallback={backgroundFallback} />
       </div>
       <FallbackImage
         src={character.spriteImage}
@@ -102,7 +106,7 @@ export function HomePage() {
               fallback={<span className="flex size-full items-center justify-center bg-bg-surface text-label-m font-bold">{character.nameKo.slice(0, 1)}</span>}
             />
           </div>
-          <div className="flex min-w-0 flex-1 flex-col gap-[6px] text-text-on-brand">
+          <div className="flex w-[280px] min-w-0 flex-col gap-[6px] text-text-on-brand">
             <div className="flex items-center justify-between">
               <p className="flex items-center gap-2xs leading-normal">
                 <span className="text-[14px] font-medium">Lv.</span>
@@ -144,10 +148,12 @@ export function HomePage() {
           <span className="absolute -top-[17px] left-[17px] rounded-full border border-white/55 bg-bg-brand px-md py-xs text-label-m font-bold text-text-on-brand">
             {character.nameKo}
           </span>
-          <p className="text-body-l text-text-primary">{character.homeLine.korean}</p>
-          <p lang="ja" className="font-jp text-jp-reading text-text-secondary">
-            {character.homeLine.japanese}
-          </p>
+          {line !== null && <p className="text-body-l text-text-primary">{line.value.korean}</p>}
+          {line !== null && (
+            <p lang="ja" className="font-jp text-jp-reading text-text-secondary">
+              {line.value.japanese}
+            </p>
+          )}
         </div>
       </div>
 

@@ -54,6 +54,31 @@ export function backgroundOf(level: number): BackgroundId {
   return 'shrine'
 }
 
+// 그 레벨에서 열린 배경, 높은 레벨부터(D09 가장 높은 해금 배경 우선).
+export function unlockedBackgrounds(level: number): BackgroundId[] {
+  const unlocked: BackgroundId[] = []
+  for (const entry of BACKGROUND_BY_MIN_LEVEL) {
+    if (level >= entry.minLevel) {
+      unlocked.push(entry.background)
+    }
+  }
+  return unlocked
+}
+
+export type UnlockedPick<T> = { background: BackgroundId; value: T }
+
+// 열린 배경 중 값(배경 파일·대사)이 있는 가장 높은 것. 없으면 이전 해금 배경으로 내려간다(02-4 예외).
+// 배경 그림과 홈 대사가 같은 규칙을 쓴다. 하나도 없으면 null.
+export function latestUnlocked<T>(level: number, values: Record<BackgroundId, T | null>): UnlockedPick<T> | null {
+  for (const background of unlockedBackgrounds(level)) {
+    const value = values[background]
+    if (value !== null) {
+      return { background, value }
+    }
+  }
+  return null
+}
+
 // 그 레벨이 되는 누적 기준(02-3 '누적 호감도 300° 달성').
 export function levelThreshold(level: number): number {
   const threshold = LEVEL_THRESHOLDS[level]
