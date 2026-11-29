@@ -19,3 +19,7 @@
 6. `.env.example`을 `.env`로 복사하고 `GEMINI_API_KEY`에 Gemini API 키 입력 (없으면 채팅 자유 입력은 준비된 안내 문장으로 응답)
 7. `npm run dev` : 개발 서버 실행
 8. 터미널에 표시된 주소(예: `http://localhost:5173`) 접속
+
+## 발표 당일
+
+준비 절차: [PRESENTATION.md](PRESENTATION.md)

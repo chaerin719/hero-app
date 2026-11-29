@@ -14,6 +14,11 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  // 발표 당일 주소 고정: 준비 상태는 Chrome 프로필의 localStorage(주소의 포트별)에 있어, 포트가 바뀌면 빈 상태로 열린다.
+  preview: {
+    port: 4173,
+    strictPort: true,
+  },
   test: {
     include: ['src/**/*.test.ts'],
     environment: 'node',
