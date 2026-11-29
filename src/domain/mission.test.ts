@@ -4,13 +4,14 @@ import { grantAffinity, totalAffinity } from './affinity'
 import { onboardedFixture } from './fixtures'
 import { advanceMissions, ensureTodayMissions, missionRewardKey } from './mission'
 import { syncPeriods } from './periods'
+import type { DummyParticipant } from './ranking'
 import { completeSession, startSession } from './session'
 import type { RootState } from './state'
 
 const NOW = Date.parse('2026-11-25T03:00:00Z')
 const NEXT_DAY = Date.parse('2026-11-26T03:00:00Z')
 const DATE = '2026-11-25'
-const DUMMY = { gojo_satoru: 500 }
+const DUMMY: DummyParticipant[] = [{ id: 'dummy', nickname: '더미', characterId: 'gojo_satoru', weeklyScore: 500 }]
 
 function learn(state: RootState, contentType: 'CLIP' | 'SCRIPT', contentId: string, sessionId: string, nowMs: number) {
   const started = startSession(state, { contentType, contentId }, nowMs, sessionId).state

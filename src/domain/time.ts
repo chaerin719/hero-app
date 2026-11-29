@@ -6,6 +6,8 @@ const HOUR_MS = 60 * 60 * 1000
 
 export const DAY_MS = 24 * HOUR_MS
 
+export const WEEK_MS = 7 * DAY_MS
+
 const KST_OFFSET_MS = 9 * HOUR_MS
 
 function kstIso(ms: number): string {
@@ -18,7 +20,7 @@ function daysSinceKstMonday(ms: number): number {
   return (sundayZero + 6) % 7
 }
 
-function startOfKstDayMs(ms: number): number {
+export function startOfKstDayMs(ms: number): number {
   return Math.floor((ms + KST_OFFSET_MS) / DAY_MS) * DAY_MS - KST_OFFSET_MS
 }
 
@@ -50,6 +52,11 @@ export function nextKstMonthStartKey(ms: number): string {
 export function kstWeekKey(ms: number): string {
   const mondayMs = startOfKstDayMs(ms) - daysSinceKstMonday(ms) * DAY_MS
   return kstDateKey(mondayMs)
+}
+
+// 주차 키(월요일 날짜)의 KST 00:00 시각.
+export function kstWeekStartMs(weekKey: string): number {
+  return Date.parse(`${weekKey}T00:00:00Z`) - KST_OFFSET_MS
 }
 
 export function nextKstWeekStartMs(ms: number): number {

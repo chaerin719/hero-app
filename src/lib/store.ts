@@ -21,7 +21,7 @@ import { completeSession, startSession, type CompleteResult, type StartInput, ty
 import { createInitialState, type PlanId, type ReminderRepeat, type RootState } from '@/domain/state'
 import { preparedState, type PreparedId } from '@/data/prepared'
 import { reviewableItems } from '@/data/savedContent'
-import { dummyWeeklyScores } from '@/data/ranking'
+import { DUMMY_PARTICIPANTS } from '@/data/ranking'
 import { createClock } from '@/lib/clock'
 
 export const STORAGE_KEY = 'hero:v1'
@@ -83,7 +83,7 @@ function createStore(set: SetState, get: GetState): HeroStore {
   // 모든 액션의 첫 단계: 현재 시각으로 일·주 경계를 먼저 처리한다(C2).
   function synced(): { state: RootState; now: number } {
     const now = clock.now()
-    const state = syncPeriods(pickRootState(get()), now, dummyWeeklyScores())
+    const state = syncPeriods(pickRootState(get()), now, DUMMY_PARTICIPANTS)
     return { state, now }
   }
 
@@ -92,7 +92,7 @@ function createStore(set: SetState, get: GetState): HeroStore {
 
     sync() {
       const before = pickRootState(get())
-      const after = syncPeriods(before, clock.now(), dummyWeeklyScores())
+      const after = syncPeriods(before, clock.now(), DUMMY_PARTICIPANTS)
       if (after !== before) {
         set(after)
       }

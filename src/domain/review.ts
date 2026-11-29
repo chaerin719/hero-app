@@ -68,12 +68,17 @@ export function openReviewRun(state: RootState, candidates: SavedItem[], nowMs: 
   return { ...state, reviewRun: run }
 }
 
+// 오늘의 복습 보상의 원장 키(05.1 userId + KST date). 준비 상태의 학습 이력도 이 키를 쓴다.
+export function reviewRewardKey(userId: string, dateKey: string): string {
+  return `review:${userId}:${dateKey}`
+}
+
 // 목록 전체 완료 보상. 같은 날 두 번째부터는 원장 유일 키와 미션 달성 상태가 0으로 만든다(Q14).
 function grantReviewReward(state: RootState, run: ReviewRun, nowMs: number): { state: RootState; result: ReviewReward } {
   const user = requireUser(state)
   const review = grantAffinity(
     state,
-    { key: `review:${user.id}:${run.dateKey}`, kind: 'REVIEW', characterId: run.characterId, amount: REVIEW_REWARD },
+    { key: reviewRewardKey(user.id, run.dateKey), kind: 'REVIEW', characterId: run.characterId, amount: REVIEW_REWARD },
     nowMs,
   )
   const mission = advanceMissions(review.state, 'REVIEW', run.characterId, nowMs)

@@ -66,7 +66,7 @@ describe('채팅 완료', () => {
     const sixth = completeChat(state, exchange('r6'), NOW)
     expect(sixth.result).toEqual({ kind: 'noCredit' })
     expect(chatGate(state)).toEqual({ kind: 'dailyLimit' })
-    const synced = syncPeriods(syncPeriods(state, NOW, {}), NOW + 24 * 60 * 60 * 1000, {})
+    const synced = syncPeriods(syncPeriods(state, NOW, []), NOW + 24 * 60 * 60 * 1000, [])
     expect(chatAccess(synced)).toEqual({ kind: 'count', remaining: 5 })
   })
 
@@ -107,8 +107,8 @@ describe('광고 이용권', () => {
   })
 
   it('자정이 지나면 광고 횟수는 0, 이용권은 남는다', () => {
-    const watched = grantAdCredit(syncPeriods(onboardedFixture(), NOW, {}), 'ad1').state
-    const next = syncPeriods(watched, NOW + 24 * 60 * 60 * 1000, {})
+    const watched = grantAdCredit(syncPeriods(onboardedFixture(), NOW, []), 'ad1').state
+    const next = syncPeriods(watched, NOW + 24 * 60 * 60 * 1000, [])
     expect(adsWatchedToday(next)).toBe(0)
     expect(next.wallet.freeChatCredits).toBe(1)
   })

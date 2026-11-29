@@ -75,10 +75,20 @@ export type ChatThread = {
   messages: ChatMessage[]
 }
 
+// 마감한 주의 내 개인 기여도 결과 한 줄(캐릭터별 경쟁 그룹, D08). reward = 원장에 지급한 순위 보상(0이면 없음).
+export type MyWeeklyResult = {
+  characterId: string
+  score: number
+  rank: number
+  reward: number
+}
+
+// 마감한 주의 확정 결과(07.1 월요일 00:00 스냅샷). myResults = 내가 양수 점수로 기여한 캐릭터만.
 export type WeeklySnapshot = {
   weekKey: string
   characterTotals: Record<string, number>
   winnerCharacterId: string
+  myResults: MyWeeklyResult[]
 }
 
 export type WeeklyResult = { kind: 'none' } | { kind: 'pending'; weekKey: string }

@@ -21,7 +21,7 @@ export type StartResult =
 // missions = 이 완료로 새로 달성한 데일리 미션 보상(05.3 자동 지급).
 export type CompleteResult = { kind: 'completed'; grant: GrantResult; missions: MissionReward[] } | { kind: 'notFound' }
 
-const CONTENT_REWARD: Record<ContentType, number> = {
+export const CONTENT_REWARD: Record<ContentType, number> = {
   FULL: 50,
   CLIP: 10,
   SCRIPT: 10,
@@ -138,6 +138,11 @@ export function startSession(
   }
 }
 
+// 콘텐츠 기본 보상의 원장 키(05.1 characterId + contentId + 유형). 준비 상태의 학습 이력도 이 키를 쓴다.
+export function contentRewardKey(contentType: ContentType, characterId: string, contentId: string): string {
+  return `content:${contentType}:${characterId}:${contentId}`
+}
+
 // 세션 상태 전이:
 // | 지금 상태 | 사건 | 다음 상태                                        |
 // | started   | 완료 | completed (최초 보상, 미션 진행·지급, 학습일 기록) |
@@ -163,7 +168,7 @@ export function completeSession(
   const granted = grantAffinity(
     { ...state, sessions },
     {
-      key: `content:${session.contentType}:${session.characterId}:${session.contentId}`,
+      key: contentRewardKey(session.contentType, session.characterId, session.contentId),
       kind: session.contentType,
       characterId: session.characterId,
       amount: CONTENT_REWARD[session.contentType],

@@ -173,7 +173,7 @@ export const CHARACTERS: Character[] = [
     selectable: false,
     selectImage: '/assets/character/geto_suguru/select.webp',
     spriteImage: null,
-    avatarImage: null,
+    avatarImage: '/assets/character/geto_suguru/avatar.webp',
     homeLines: { shrine: { japanese: '久しぶりだね。', korean: '오랜만이네.' }, cafe: null, restaurant: null, banquet: null },
   },
   {
@@ -199,7 +199,7 @@ export const CHARACTERS: Character[] = [
     selectable: false,
     selectImage: '/assets/character/fushiguro_megumi/select.webp',
     spriteImage: null,
-    avatarImage: null,
+    avatarImage: '/assets/character/fushiguro_megumi/avatar.webp',
     homeLines: { shrine: { japanese: '…始めるぞ。', korean: '…시작한다.' }, cafe: null, restaurant: null, banquet: null },
   },
   {
@@ -227,6 +227,33 @@ export const CHARACTERS: Character[] = [
     spriteImage: null,
     avatarImage: null,
     homeLines: { shrine: { japanese: 'さっさと始めるわよ！', korean: '얼른 시작하자!' }, cafe: null, restaurant: null, banquet: null },
+  },
+  // 05-1 랭킹에만 나오는 캐릭터(Figma 05-1 순위 행). 학습·채팅 콘텐츠가 없어 고를 수 없다.
+  {
+    id: 'okkotsu_yuta',
+    animeId: 'jujutsu_kaisen',
+    nameKo: '옷코츠 유타',
+    shortNameKo: '옷코츠',
+    nameJa: '乙骨憂太',
+    nameReadingJa: 'おっこつ ゆうた',
+    selectable: false,
+    selectImage: null,
+    spriteImage: null,
+    avatarImage: '/assets/character/okkotsu_yuta/avatar.webp',
+    homeLines: { shrine: null, cafe: null, restaurant: null, banquet: null },
+  },
+  {
+    id: 'uzumaki_naruto',
+    animeId: 'naruto',
+    nameKo: '우즈마키 나루토',
+    shortNameKo: '나루토',
+    nameJa: 'うずまきナルト',
+    nameReadingJa: 'うずまき なると',
+    selectable: false,
+    selectImage: null,
+    spriteImage: null,
+    avatarImage: '/assets/character/uzumaki_naruto/avatar.webp',
+    homeLines: { shrine: null, cafe: null, restaurant: null, banquet: null },
   },
 ]
 

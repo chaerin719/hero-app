@@ -2,10 +2,11 @@
 import { describe, expect, it } from 'vitest'
 import { onboardedFixture } from './fixtures'
 import { syncPeriods } from './periods'
+import type { DummyParticipant } from './ranking'
 import { changePlan } from './plan'
 import type { RootState } from './state'
 
-const DUMMY = { gojo_satoru: 500 }
+const DUMMY: DummyParticipant[] = [{ id: 'dummy', nickname: '더미', characterId: 'gojo_satoru', weeklyScore: 500 }]
 
 const NOV_29 = Date.parse('2026-11-29T03:00:00Z')
 

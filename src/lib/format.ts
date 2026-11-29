@@ -1,5 +1,5 @@
 // 화면 표시용 형식. 기준: Figma 03-2 '23:40'·03-3 '03:12 / 23:40'·03-11 '00:28'(분:초 두 자리),
-// 06-1 최근 대화 시각('방금'·'어제'·'3일 전'·'1주 전'), 06-2 날짜 구분('2026年 6月 2日').
+// 06-1 최근 대화 시각('방금'·'어제'·'3일 전'·'1주 전'), 06-2 날짜 구분('2026年 6月 2日'), 05-1 점수 '+1,240'·마감 '1시간 24분 전'.
 
 import type { ChatAccess } from '@/domain/chat'
 import { DAY_MS, kstDateKey } from '@/domain/time'
@@ -56,4 +56,30 @@ export function formatChatAccess(access: ChatAccess): string {
 export function formatMonthDay(dateKey: string): string {
   const [, monthText, dayText] = dateKey.split('-')
   return `${Number(monthText)}월 ${Number(dayText)}일`
+}
+
+const GAIN_FORMAT = new Intl.NumberFormat('ko-KR')
+
+// 랭킹 점수(05-1 '+1,240', 05-2 '+150°'): 양수는 '+', 0은 부호 없이(05-2 '0점이면 0 표시'). 단위는 부르는 쪽이 붙인다.
+export function formatGain(value: number): string {
+  if (value > 0) {
+    return `+${GAIN_FORMAT.format(value)}`
+  }
+  return GAIN_FORMAT.format(value)
+}
+
+// 05-1 마감까지 남은 시간('마감 1시간 24분 전'). 한 시간 안쪽은 초까지 보여 자정 직전 카운트다운이 움직이게 한다.
+export function formatDeadline(remainingMs: number): string {
+  const totalSec = Math.max(0, Math.floor(remainingMs / 1000))
+  const days = Math.floor(totalSec / 86400)
+  const hours = Math.floor((totalSec % 86400) / 3600)
+  const minutes = Math.floor((totalSec % 3600) / 60)
+  const seconds = totalSec % 60
+  if (days > 0) {
+    return `${days}일 ${hours}시간 전`
+  }
+  if (hours > 0) {
+    return `${hours}시간 ${minutes}분 전`
+  }
+  return `${minutes}분 ${seconds}초 전`
 }

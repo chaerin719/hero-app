@@ -88,6 +88,17 @@
   --color-membership-from: #1668d9;
   --color-membership-to: #6d3fd1;
 
+  /* 랭킹 원값: 05-1 나의 기여도 카드(9:2698) 그라데이션, Ranking Row(1:360) 1~3위 메달, 01-6 우승 로딩 스크림(35:3105)·진행 막대 바탕(35:3118). */
+  --color-contribution-from: #1668d9;
+  --color-contribution-to: #6d3fd1;
+  --color-medal-gold: #f5b400;
+  --color-medal-silver: #b9c1e6;
+  --color-medal-bronze: #cd7f32;
+  --color-scrim-winner-top: #05081a0f;
+  --color-scrim-winner-bottom: #05081a94;
+  --color-winner-track: #ffffff4d;
+  --color-winner-credit: #ffffff80;
+
   --shadow-card: 0 8px 24px 0 #00000059;
   --shadow-select: 0 4px 4px 0 #1668d985;
   --shadow-dialogue: 0 6px 9px #0a142e29;
