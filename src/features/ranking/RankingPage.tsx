@@ -52,8 +52,9 @@ export function RankingPage() {
         <span className="size-12 shrink-0 overflow-hidden rounded-full border border-border-default">
           <FallbackImage src={character?.avatarImage ?? null} alt="" className="size-full object-cover" fallback={null} />
         </span>
-        <span className="flex min-w-0 flex-1 flex-col whitespace-nowrap">
-          <span className="text-label-m font-bold">나의 기여도 · {character?.nameKo ?? ''}</span>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="text-label-m font-bold whitespace-nowrap">나의 기여도 · {character?.nameKo ?? ''}</span>
+          {/* 402px에선 한 줄(Figma), 좁은 화면에선 줄을 바꾼다(Q32). */}
           <span className="text-body-l">{myLine}</span>
         </span>
         <span className="text-title-m font-bold" aria-hidden="true">

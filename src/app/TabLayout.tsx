@@ -16,7 +16,7 @@ const TABS = [
 
 function tabClass({ isActive }: { isActive: boolean }): string {
   const color = isActive ? 'font-bold text-text-brand' : 'font-medium text-text-tertiary'
-  return `flex w-20 flex-col items-center justify-center gap-2xs px-2xs py-xs text-caption ${color}`
+  return `flex w-20 min-w-0 flex-col items-center justify-center gap-2xs px-2xs py-xs text-caption whitespace-nowrap ${color}`
 }
 
 export function TabLayout() {

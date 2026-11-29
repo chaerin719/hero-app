@@ -47,20 +47,21 @@ export function MyPage() {
         <TokenBadge label={`토큰 ${ownedTokens(state.wallet)}개`} />
       </div>
       <div className="flex w-full flex-col gap-md rounded-xl border border-border-default bg-bg-surface p-lg shadow-card">
-        <div className="flex w-full items-center gap-md">
-          <span className="size-[72px] shrink-0 overflow-hidden rounded-full border-2 border-border-brand">
+        {/* 글자 칸과 '수정' 사이는 8px: 16px이면 402px에서도 '고죠 사토루 · 주술회전'이 2px 모자라 잘린다. 버튼 위치는 오른쪽 끝 그대로. */}
+        <div className="flex w-full items-center">
+          <span className="mr-md size-[72px] shrink-0 overflow-hidden rounded-full border-2 border-border-brand">
             <FallbackImage src={character?.avatarImage ?? null} alt="" className="size-full object-cover" fallback={avatarFallback} />
           </span>
           <div className="flex min-w-0 flex-1 flex-col gap-[2px] whitespace-nowrap">
             <p className="truncate text-title-m font-bold text-text-primary">{user.nickname}</p>
-            <p className="text-caption font-medium text-text-secondary">
+            <p className="truncate text-caption font-medium text-text-secondary">
               {characterName(user.selectedCharacterId)} · {findAnime(user.selectedAnimeId)?.titleKo ?? ''}
             </p>
           </div>
           <button
             type="button"
             onClick={openLearningSettings}
-            className="flex h-10 w-16 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-border-brand bg-bg-surface-raised text-label-l font-bold text-text-brand"
+            className="ml-xs flex h-10 w-16 shrink-0 items-center justify-center rounded-lg border-[1.5px] border-border-brand bg-bg-surface-raised text-label-l font-bold text-text-brand"
           >
             수정
           </button>

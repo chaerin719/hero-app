@@ -3,7 +3,7 @@
 // (닫기 44px 위 196px, 카드 342px 위 250px·안쪽 20px·사이 16px, 진행 막대 8px, 할 일 줄 사이 14px, 안내 문구 카드 아래 18px).
 // 지급은 학습·복습 완료 때 domain/mission이 이미 했다 — 이 창은 보여 주기만 한다.
 // Figma와 다른 곳: 목표가 2 이상인 미션은 달성 전 진행도('1/2')를 줄에 붙인다(명세 02-2 '진행도'),
-// 저장한 표현이 없으면 복습 줄에 저장 유도 문구(D10).
+// 저장한 표현이 없으면 복습 줄에 저장 유도 문구(D10), 402px보다 좁은 화면에선 카드가 좌우 30px 안으로 줄어든다(Q32 — Figma는 342px 고정).
 
 import { Overlay } from '@/components/ui/Overlay'
 import { isMissionAchieved, MISSION_REWARD } from '@/domain/mission'
@@ -45,7 +45,7 @@ export function DailyMissionModal({ onClose }: Props) {
 
   return (
     <Overlay screenId="02-2" tone="deep" onDismiss={onClose}>
-      <section role="dialog" aria-modal="true" aria-label="오늘의 미션" className="absolute top-[196px] left-[30px] flex w-[342px] flex-col">
+      <section role="dialog" aria-modal="true" aria-label="오늘의 미션" className="absolute inset-x-[30px] top-[196px] mx-auto flex max-w-[342px] flex-col">
         <button
           type="button"
           aria-label="닫기"
@@ -71,7 +71,7 @@ export function DailyMissionModal({ onClose }: Props) {
           >
             <div className="h-full rounded-[4px] bg-bg-brand" style={{ width: `${fillPercent}%` }} />
           </div>
-          <div className="flex items-center justify-between rounded-[12px] bg-bg-base px-[14px] py-sm leading-[1.2] whitespace-nowrap">
+          <div className="flex items-center justify-between gap-sm rounded-[12px] bg-bg-base px-[14px] py-sm leading-[1.2] whitespace-nowrap">
             <p className="text-[14px] font-medium text-text-secondary">오늘 획득 가능한 호감도</p>
             <p className="text-[24px] font-bold text-text-brand">+{maxReward}°</p>
           </div>
