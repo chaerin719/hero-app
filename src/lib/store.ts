@@ -1,6 +1,7 @@
 // 저장소: Zustand 액션 하나 = 명령 하나. 각 액션은 syncPeriods(now) → 도메인 순수 함수 → set() 순서로 실행하고,
 // persist가 localStorage 'hero:v1'에 RootState 전체를 저장한다.
-// 기준: architecture-decisions A3·A4(command bus 대신 Zustand 액션), B7·B8(단일 키·버전 불일치 시 초기 상태), C1·C2.
+// 기준: architecture-decisions A3·A4(command bus 대신 Zustand 액션), B7·B8(단일 키), C1·C2, 명세 E14·Q31.
+// 읽기 실패·버전 불일치 때는 초기 상태로 덮어쓰지 않고 멈춘다(lib/persistStorage, B8의 '초기 상태'를 E14에 맞게 바꿈).
 
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
@@ -23,6 +24,7 @@ import { preparedState, type PreparedId } from '@/data/prepared'
 import { reviewableItems } from '@/data/savedContent'
 import { DUMMY_PARTICIPANTS } from '@/data/ranking'
 import { createClock } from '@/lib/clock'
+import { clearStoredValue, createGuardedStorage } from '@/lib/persistStorage'
 
 export const STORAGE_KEY = 'hero:v1'
 
@@ -237,10 +239,30 @@ export const useHeroStore = create<HeroStore>()(
   persist(createStore, {
     name: STORAGE_KEY,
     version: STORAGE_VERSION,
+    storage: createGuardedStorage<RootState>(STORAGE_VERSION),
     partialize: pickRootState,
     merge: mergeStored,
   }),
 )
+
+// E14 '다시 시도': 저장값을 다시 읽는다(여전히 못 읽으면 읽기 실패 화면 그대로).
+export function retryStoredState() {
+  void useHeroStore.persist.rehydrate()
+}
+
+// E14 명시적 초기화: 사용자가 고른 경우에만 읽지 못한 값을 지우고 처음 상태로 시작한다.
+export function resetStoredState() {
+  clearStoredValue(STORAGE_KEY)
+  useHeroStore.setState(createInitialState())
+}
+
+// Q31 다른 탭 변경: 같은 프로필의 다른 탭이 저장하면 이 탭도 그 값을 다시 읽는다(옛 값으로 덮어쓰지 않게).
+// 기준: localStorage 'storage' 이벤트(다른 문서의 변경만 알림) — https://developer.mozilla.org/docs/Web/API/Window/storage_event
+export function reloadOnOtherTabChange(event: StorageEvent) {
+  if (event.key === STORAGE_KEY || event.key === null) {
+    void useHeroStore.persist.rehydrate()
+  }
+}
 
 function readClockSetting() {
   return useHeroStore.getState().clock
